@@ -19,6 +19,14 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "0.17.0",
+          "date": "2026-11-30T04:25:19Z",
+          "downloadURL": "https://github.com/bad1dea/Couchlink/releases/download/v0.17.0/Couchlink.ipa",
+          "size": 4125678,
+          "minOSVersion": "17.0",
+          "localizedDescription": "See the release notes on GitHub."
+        },
+        {
           "version": "0.16.0",
           "date": "2026-11-30T03:31:02Z",
           "downloadURL": "https://github.com/bad1dea/Couchlink/releases/download/v0.16.0/Couchlink.ipa",
