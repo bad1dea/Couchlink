@@ -3,6 +3,11 @@
 Every iPlay5 release, written for players. The same notes are on each [GitHub release](https://github.com/reefbarman/iPlay5/releases). For how each feature works, see the [feature guides](docs/README.md).
 
 
+## v0.15.1 (2026-11-30)
+
+### New
+- Couchlink's own app icon: a couch under a signal.
+
 ## v0.15.0 (2026-11-30)
 
 ### New

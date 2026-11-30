@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#1B2A4A"/>
+  <circle cx="512" cy="560" r="400" fill="#22365E"/>
+  <!-- signal arcs above the couch -->
+  <g fill="none" stroke="#F2B544" stroke-linecap="round" stroke-width="44">
+    <path d="M392 330 A170 170 0 0 1 632 330"/>
+    <path d="M318 256 A274 274 0 0 1 706 256"/>
+  </g>
+  <circle cx="512" cy="400" r="34" fill="#F2B544"/>
+  <!-- couch -->
+  <g fill="#F4F1EA">
+    <rect x="262" y="500" width="500" height="170" rx="54"/>
+    <rect x="196" y="560" width="132" height="220" rx="56"/>
+    <rect x="696" y="560" width="132" height="220" rx="56"/>
+    <rect x="262" y="650" width="500" height="130" rx="36"/>
+  </g>
+  <g fill="#D9D3C4">
+    <rect x="290" y="664" width="212" height="92" rx="28"/>
+    <rect x="522" y="664" width="212" height="92" rx="28"/>
+  </g>
+  <g fill="#F4F1EA">
+    <rect x="262" y="780" width="40" height="64" rx="14"/>
+    <rect x="722" y="780" width="40" height="64" rx="14"/>
+  </g>
+</svg>
