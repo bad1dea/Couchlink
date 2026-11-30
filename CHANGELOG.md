@@ -3,6 +3,11 @@
 Every iPlay5 release, written for players. The same notes are on each [GitHub release](https://github.com/reefbarman/iPlay5/releases). For how each feature works, see the [feature guides](docs/README.md).
 
 
+## v0.17.0 (2026-11-30)
+
+### New
+- **Sync with iCloud:** linked consoles and settings follow you to your other devices, no linking again. Needs the app signed with iCloud.
+
 ## v0.16.0 (2026-11-30)
 
 ### New

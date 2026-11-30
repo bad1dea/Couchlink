@@ -93,7 +93,18 @@ final class ConsoleStore {
 		save()
 	}
 
+	/// Called after every save (iCloud sync pushes the list from here)
+	@ObservationIgnored var onSave: (([Console]) -> Void)?
+
+	/// The whole list from another device (iCloud sync)
+	func replaceAll(_ list: [Console]) {
+		guard list != consoles else { return }
+		consoles = list
+		save()
+	}
+
 	private func save() {
+		defer { onSave?(consoles) }
 		do {
 			let data = try JSONEncoder().encode(consoles)
 			try data.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
@@ -468,9 +479,13 @@ final class SettingsStore {
 		}
 	}
 
+	/// Called after every save (iCloud sync pushes the settings from here)
+	@ObservationIgnored var onSave: ((StreamSettings) -> Void)?
+
 	private func save() {
 		if let data = try? JSONEncoder().encode(settings) {
 			UserDefaults.standard.set(data, forKey: key)
 		}
+		onSave?(settings)
 	}
 }

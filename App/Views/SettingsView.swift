@@ -709,6 +709,7 @@ struct SettingsView: View {
 		NavigationStack {
 			Form {
 				StreamSettingsForm(settings: $store.settings, showsControllerTest: true)
+				CloudSyncSection()
 				HelpSection()
 				AboutSection()
 			}
@@ -809,5 +810,27 @@ private struct PresentationAnchor: UIViewRepresentable {
 
 	func updateUIView(_ view: UIView, context: Context) {
 		box.view = view
+	}
+}
+
+/// iCloud sync of linked consoles and settings (CloudSync)
+struct CloudSyncSection: View {
+	@AppStorage(CloudSync.enabledKey) private var enabled = true
+	@State private var available = true
+
+	var body: some View {
+		Section {
+			Toggle("Sync with iCloud", isOn: $enabled)
+				.onChange(of: enabled) { _, _ in CloudSync.shared.enabledChanged() }
+			if enabled && !available {
+				Text("iCloud isn't reachable for this app: sign in to iCloud, and the app has to be signed with iCloud turned on.")
+					.font(.caption).foregroundStyle(.orange)
+			}
+		} header: {
+			Text("iCloud")
+		} footer: {
+			Text("Linked consoles (with their link keys) and settings follow you to your other iPhones and iPads on the same iCloud account, so they don't need linking again. Removing a console removes it everywhere.")
+		}
+		.onAppear { available = CloudSync.shared.available }
 	}
 }

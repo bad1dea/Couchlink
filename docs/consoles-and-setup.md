@@ -74,3 +74,7 @@ Away from home your connection is usually slower and less steady, so a lower bit
 ## Shortcuts and Siri
 
 **Play console** is in the Shortcuts app: it opens Couchlink, wakes the console if it's resting and starts playing. Say "Play Couchlink" to Siri, or put it on the Home Screen or the Action button. Leave the console empty for the first one.
+
+## iCloud sync
+
+With **Settings › Sync with iCloud** on (the default), linked consoles and settings sync to your other iPhones and iPads on the same iCloud account, so a new device or a reinstall needs no linking. The link keys go to iCloud with them. Removing a console removes it everywhere. The app has to be signed with the iCloud capability (key-value storage) for this to work; without it nothing syncs and everything else works as before.

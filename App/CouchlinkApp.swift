@@ -24,6 +24,7 @@ struct CouchlinkApp: App {
 				.environment(settings)
 				.environment(bitrateMemory)
 				.preferredColorScheme(.dark)
+				.onAppear { CloudSync.shared.start(consoles: consoles, settings: settings) }
 				.background {
 					// Track the window shape so orientation follows fold/unfold
 					GeometryReader { geo in
