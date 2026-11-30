@@ -75,9 +75,12 @@ struct StreamView: View {
 	/// This console as currently stored, with any custom settings saved since the screen opened
 	private var storedConsole: Console? { consoleStore.consoles.first { $0.id == console.id } }
 
-	/// The shared settings with this console's own video and network settings on top
+	/// The settings set that this connection saves to: away ones through the remote address when set, else home
+	private var savesAway: Bool { remote && storedConsole?.awaySettings != nil }
+
+	/// The shared settings with this console's own video and network settings (home or away) on top
 	private var baseSettings: StreamSettings {
-		settingsStore.settings.applying(storedConsole?.customSettings)
+		settingsStore.settings.applying(storedConsole?.connectionSettings(remote: remote))
 	}
 
 	/// The bitrate Auto bitrate has learned for this console on this network, if any
@@ -108,11 +111,16 @@ struct StreamView: View {
 					// Unchanged here, so keep the starting bitrate rather than saving the learned one over it
 					new.bitrateMbps = baseSettings.bitrateMbps
 				}
-				guard var stored = storedConsole, stored.customSettings != nil else {
+				guard var stored = storedConsole, stored.connectionSettings(remote: remote) != nil else {
 					settingsStore.settings = new
 					return
 				}
-				if stored.customSettings != new.connection {
+				if savesAway {
+					if stored.awaySettings != new.connection {
+						stored.awaySettings = new.connection
+						consoleStore.update(stored)
+					}
+				} else if stored.customSettings != new.connection {
 					stored.customSettings = new.connection
 					consoleStore.update(stored)
 				}
@@ -350,7 +358,9 @@ struct StreamView: View {
 	}
 
 	private func startSession() {
-		let key = LocalNetwork.currentKey().map { BitrateMemory.key(console: console.id, network: $0) }
+		// Away learns separately from home, and on mobile data too (no Wi-Fi subnet there)
+		let network = remote ? "away|" + (LocalNetwork.currentKey() ?? "cellular") : LocalNetwork.currentKey()
+		let key = network.map { BitrateMemory.key(console: console.id, network: $0) }
 		bitrateKey = key
 		var settings = baseSettings
 		if settings.autoBitrate, let key, let learned = bitrateMemory.bitrate(for: key) {
@@ -947,7 +957,7 @@ struct StreamView: View {
 
 	private var menu: some View {
 		let settings = settingsBinding
-		let customName = storedConsole?.customSettings != nil ? console.name : nil
+		let customName = savesAway ? "\(console.name) away" : storedConsole?.customSettings != nil ? console.name : nil
 		return NavigationStack {
 			Form {
 				Section {

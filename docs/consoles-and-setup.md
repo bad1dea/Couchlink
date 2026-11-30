@@ -46,11 +46,15 @@ Swipe left on a console for **Settings** and **Remove**, or long-press it for th
 
 ## Per-console settings
 
-Open a console's settings (swipe left › **Settings**, or long-press › **Console settings**) and turn on **Custom settings** to give it its own video and network settings: resolution, frame rate, bitrate, codec, HDR, network smoothing and Takion v20. This helps when one PS5 is on Ethernet and another on Wi-Fi.
+Open a console's settings (swipe left › **Settings**, or long-press › **Console settings**) and turn on **Home settings** to give it its own video and network settings: resolution, frame rate, bitrate, codec, HDR, network smoothing and Takion v20. This helps when one PS5 is on Ethernet and another on Wi-Fi.
 
-- Custom settings start as a copy of your shared settings, so turning them on changes nothing until you edit them.
+- Home settings start as a copy of your shared settings, so turning them on changes nothing until you edit them.
 - Display and controller settings are always shared.
 - While you play that console, changes to video and network settings in the stream menu are saved to it.
+
+### Away settings
+
+Turn on **Away settings** in the same place for separate video and network settings when the console is played through its remote address. They start lighter than at home (720p, up to 15 Mbps, H.265, network smoothing on). With them off, away uses the home settings. While you play away, stream menu changes to video and network settings are saved to the away settings, and Auto bitrate learns away (including on mobile data) apart from home.
 
 ## Playing away from home
 

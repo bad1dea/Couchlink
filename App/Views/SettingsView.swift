@@ -547,6 +547,28 @@ struct ConsoleSettingsView: View {
 			})
 	}
 
+	private var away: Binding<Bool> {
+		Binding(
+			get: { console?.awaySettings != nil },
+			set: { on in
+				guard var console else { return }
+				// Start from the home settings, lighter for a slower connection
+				console.awaySettings = on ? Console.awayDefaults(from: console.customSettings ?? store.settings.connection) : nil
+				consoles.update(console)
+			})
+	}
+
+	/// The shared settings with this console's away settings on top
+	private var awaySettings: Binding<StreamSettings> {
+		Binding(
+			get: { store.settings.applying(console?.awaySettings) },
+			set: { new in
+				guard var console, console.awaySettings != nil else { return }
+				console.awaySettings = new.connection
+				consoles.update(console)
+			})
+	}
+
 	/// The shared settings with this console's video and network settings on top.
 	/// Edits only keep the video and network part.
 	private var settings: Binding<StreamSettings> {
@@ -576,13 +598,26 @@ struct ConsoleSettingsView: View {
 						Text("For playing away from home without PSN. When \(console.name) isn't found on the local network, the app uses this address instead, such as your home's public IP or a dynamic DNS name. Your router needs to forward TCP 9295 and UDP 9295, 9296, 9297 and 9302 to \(console.name), which should have a reserved local IP. IPv4 only.")
 					}
 					Section {
-						Toggle("Custom settings", isOn: custom)
+						Toggle("Home settings", isOn: custom)
+					} header: {
+						Text("At home")
 					} footer: {
-						Text("Give \(console.name) its own video and network settings, for example when it's on Ethernet and your other console is on Wi-Fi. Display and controller settings are always shared. While you play \(console.name), changes to video and network settings in the stream menu are saved here.")
+						Text("Give \(console.name) its own video and network settings on the local network, for example the best quality when it's on Ethernet. Display and controller settings are always shared. While you play \(console.name) at home, changes to video and network settings in the stream menu are saved here.")
 					}
 					if console.customSettings != nil {
 						VideoSettingsSection(settings: settings, customConsoleName: console.name)
 						NetworkSettingsSections(settings: settings, customConsoleName: console.name)
+					}
+					Section {
+						Toggle("Away settings", isOn: away)
+					} header: {
+						Text("Away")
+					} footer: {
+						Text("Separate video and network settings for playing through the remote address. They start lighter than at home (720p, up to 15 Mbps, H.265, network smoothing on) and are yours to change. Off: away uses the home settings. Auto bitrate learns away on its own.")
+					}
+					if console.awaySettings != nil {
+						VideoSettingsSection(settings: awaySettings, customConsoleName: "\(console.name) away")
+						NetworkSettingsSections(settings: awaySettings, customConsoleName: "\(console.name) away")
 					}
 				}
 			}

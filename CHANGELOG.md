@@ -3,6 +3,12 @@
 Every iPlay5 release, written for players. The same notes are on each [GitHub release](https://github.com/reefbarman/iPlay5/releases). For how each feature works, see the [feature guides](docs/README.md).
 
 
+## v0.15.2 (2026-11-30)
+
+### New
+- **Away settings** per console: their own resolution, bitrate, codec and network smoothing when playing through the remote address. **Custom settings** are now **Home settings**.
+- Auto bitrate learns away apart from home, on mobile data too.
+
 ## v0.15.1 (2026-11-30)
 
 ### New

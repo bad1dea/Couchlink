@@ -19,6 +19,9 @@ struct Console: Codable, Identifiable, Hashable {
 	/// local network, e.g. a router with the Remote Play ports forwarded.
 	/// Discovery never touches this, unlike `host`.
 	var remoteHost: String?
+	/// Video and network settings for playing through the remote address (away from home),
+	/// nil to use the home ones
+	var awaySettings: ConnectionSettings?
 }
 
 extension Console {
@@ -26,6 +29,23 @@ extension Console {
 	var remoteAddress: String? {
 		let trimmed = remoteHost?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
 		return trimmed.isEmpty ? nil : trimmed
+	}
+
+	/// The video and network settings for a connection: away ones through the remote address when set,
+	/// otherwise the home (custom) ones; nil means the shared settings
+	func connectionSettings(remote: Bool) -> ConnectionSettings? {
+		remote ? (awaySettings ?? customSettings) : customSettings
+	}
+
+	/// A starting point for away settings: the current ones, lighter for a slower, less steady connection
+	static func awayDefaults(from base: ConnectionSettings) -> ConnectionSettings {
+		var away = base
+		away.resolution = .p720
+		away.bitrateMbps = min(base.bitrateMbps, 15)
+		away.codec = .h265
+		away.hdr = false
+		away.networkSmoothing = true
+		return away
 	}
 
 	/// This console set up to dial its remote address instead of the LAN one
