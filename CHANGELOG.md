@@ -2,6 +2,14 @@
 
 Every iPlay5 release, written for players. The same notes are on each [GitHub release](https://github.com/reefbarman/iPlay5/releases). For how each feature works, see the [feature guides](docs/README.md).
 
+
+## v0.15.0 (2026-11-30)
+
+### New
+- Couchlink, a fork of iPlay5.
+- Link a jailbroken PS5 without PSN: enter the account ID as base64, decimal or hex, or make an offline ID in the app.
+- Remote address can be set while adding a console.
+
 ## v0.14.6 (2026-11-27)
 
 Lets you choose how faint a DualSense haptic effect can be before it's ignored, so gentle effects like a boat engine can vibrate again.

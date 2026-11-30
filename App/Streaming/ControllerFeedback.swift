@@ -154,7 +154,7 @@ final class ControllerFeedback {
 		}
 	}
 
-	private let queue = DispatchQueue(label: "iPlay5.controller-feedback", qos: .userInteractive)
+	private let queue = DispatchQueue(label: "Couchlink.controller-feedback", qos: .userInteractive)
 
 	// Main thread
 	private var controller: GCController?

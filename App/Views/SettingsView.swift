@@ -408,7 +408,7 @@ private struct AudioSettingsPage: View {
 					}
 			} footer: {
 				if micDenied {
-					Text("iPlay5 doesn't have access to the microphone. Turn it on in Settings › Apps › iPlay5.")
+					Text("Couchlink doesn't have access to the microphone. Turn it on in Settings › Apps › Couchlink.")
 				}
 				Text("Sends your voice to the PS5 for game and party chat. Tap the mic button in the bottom-left corner of the stream to mute it.")
 				Text("On the phone's speaker, echo cancellation stops your party hearing the game. With AirPods or other Bluetooth headphones the phone's mic is used, unless you're on iOS 26 with AirPods that support high-quality recording.")
@@ -417,7 +417,7 @@ private struct AudioSettingsPage: View {
 				Toggle("Keep playing in the background", isOn: $settings.backgroundAudio)
 			} footer: {
 				Text("The game audio keeps playing when you switch to another app, and the stream stays connected for as long as you're away. The picture and controller pause, and the microphone is muted until you come back.")
-				Text("When it's off, or another app starts playing audio, iOS only gives iPlay5 about 30 seconds before it disconnects. It reconnects when you come back.")
+				Text("When it's off, or another app starts playing audio, iOS only gives Couchlink about 30 seconds before it disconnects. It reconnects when you come back.")
 			}
 		}
 		.settingsPage("Audio")
@@ -639,7 +639,7 @@ struct HelpSection: View {
 			}
 			.disabled(isPreparingDiagnostics)
 			.background(PresentationAnchor(box: anchor))
-			Link(destination: URL(string: "https://github.com/reefbarman/iPlay5/issues/new")!) {
+			Link(destination: URL(string: "https://github.com/bad1dea/Couchlink/issues/new")!) {
 				Label("Report a problem on GitHub", systemImage: "exclamationmark.bubble")
 			}
 		} header: {

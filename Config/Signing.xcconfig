@@ -1,10 +1,10 @@
-// Code signing for the iPlay5 app target.
+// Code signing for the Couchlink app target.
 //
 // Don't edit this file. Copy Local.xcconfig.example to Local.xcconfig (git ignored)
 // and set your own Apple team ID and a bundle ID you own.
 
 DEVELOPMENT_TEAM =
 // Release IPAs use this, and it must match bundleIdentifier in altstore-source.json
-IPLAY5_BUNDLE_ID = io.github.reefbarman.iplay5
+COUCHLINK_BUNDLE_ID = io.github.bad1dea.couchlink
 
 #include? "Local.xcconfig"

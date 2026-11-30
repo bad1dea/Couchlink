@@ -10,6 +10,7 @@ struct AddConsoleView: View {
 	@State private var manualEntry = false
 	@State private var manualHost = ""
 	@State private var manualPS5 = true
+	@State private var remoteHost = ""
 	@State private var editingAccountID = false
 	@State private var showingSignIn = false
 	@State private var pin = ""
@@ -102,12 +103,17 @@ struct AddConsoleView: View {
 				manualEntry.toggle()
 			}
 			.font(.callout)
+			TextField("Remote address (optional)", text: $remoteHost)
+				.keyboardType(.URL)
+				.textInputAutocapitalization(.never)
+				.autocorrectionDisabled()
 		} header: {
 			Text("Console")
 		} footer: {
 			Text(manualEntry
 				? "Find it on the PS5 under Settings › System › System Software › Console Information."
 				: "The PS5 needs to be on, or in rest mode with Remote Play enabled, and on the same Wi-Fi.")
+				+ Text(" The remote address (your public IP or a dynamic DNS name) is used when the console isn't on the local network."))
 		}
 	}
 
@@ -141,10 +147,15 @@ struct AddConsoleView: View {
 				} label: {
 					Label("Sign in to PSN", systemImage: "person.crop.circle")
 				}
-				TextField("Or paste it, e.g. AbCdEfGhIjk=", text: $accountID)
+				TextField("Or enter it: base64, decimal or 0x hex", text: $accountID)
 					.textInputAutocapitalization(.never)
 					.autocorrectionDisabled()
 					.font(.body.monospaced())
+				Button {
+					accountID = AccountID.base64(AccountID.generateOffline())
+				} label: {
+					Label("No PSN: make an offline ID", systemImage: "key")
+				}
 			} else {
 				HStack {
 					Text(accountID).font(.body.monospaced())
@@ -152,17 +163,28 @@ struct AddConsoleView: View {
 					Button("Change") { editingAccountID = true }.font(.callout)
 				}
 			}
+			if let id = AccountID.parse(accountID) {
+				VStack(alignment: .leading, spacing: 4) {
+					LabeledContent("Base64", value: AccountID.base64(id))
+					LabeledContent("Hex", value: AccountID.hex(id))
+					LabeledContent("Decimal", value: AccountID.decimal(id))
+				}
+				.font(.caption.monospaced())
+				.textSelection(.enabled)
+			} else if !accountID.isEmpty {
+				Text("Not an account ID yet").font(.caption).foregroundStyle(.red)
+			}
 		} header: {
-			Text("PSN account")
+			Text("Account ID")
 		} footer: {
-			Text("Signing in only looks up your account ID, which the PS5 needs to link. Your password and login aren't stored.")
+			Text("Signing in only looks up your account ID, which the PS5 needs to link. Your password and login aren't stored.\n\nJailbroken PS5 without PSN: activate the PS5 user offline with an account ID (an offline account activation tool on the console), then enter the same ID here, as you would in chiaki-ng. No ID yet? Make one here and activate that number on the console. Hex, decimal and base64 are the same ID.")
 		}
 	}
 
 	// MARK: Register
 
 	private var canSubmit: Bool {
-		target != nil && !accountID.isEmpty && pin.count == 8 && UInt32(pin) != nil
+		target != nil && AccountID.parse(accountID) != nil && pin.count == 8 && UInt32(pin) != nil
 	}
 
 	@MainActor
@@ -171,8 +193,11 @@ struct AddConsoleView: View {
 		registering = true
 		error = nil
 		do {
-			let registered = try await Registrar.register(host: target.host, ps5: target.ps5, psnAccountIDBase64: accountID, pin: pinValue)
-			store.add(registered.console(host: target.host))
+			let registered = try await Registrar.register(host: target.host, ps5: target.ps5, accountIDText: accountID, pin: pinValue)
+			var console = registered.console(host: target.host)
+			let remote = remoteHost.trimmingCharacters(in: .whitespacesAndNewlines)
+			if !remote.isEmpty { console.remoteHost = remote }
+			store.add(console)
 			dismiss()
 		} catch {
 			self.error = error.localizedDescription

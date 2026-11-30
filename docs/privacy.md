@@ -1,18 +1,18 @@
 # Privacy policy
 
-iPlay5 doesn't collect, store or share any personal data. It has no accounts, no analytics, no ads and no tracking, and the developer never receives anything from the app unless you choose to send it.
+Couchlink doesn't collect, store or share any personal data. It has no accounts, no analytics, no ads and no tracking, and the developer never receives anything from the app unless you choose to send it.
 
-This policy covers iPlay5 however you installed it: from the App Store, TestFlight or by sideloading.
+This policy covers Couchlink however you installed it: from the App Store, TestFlight or by sideloading.
 
 ## What stays on your device
 
 - **Consoles and settings:** your linked consoles, their addresses, Remote Play keys and your settings are saved only on your iPhone or iPad. Deleting the app removes them.
 - **Screenshots and frame captures:** saved to the app's folder in the Files app, and only when you take them.
 
-## Who iPlay5 talks to
+## Who Couchlink talks to
 
 - **Your PS5:** the stream, your controller input and (if you turn on **Microphone**) your voice go directly between your device and your console, over your local network or the remote address you give it.
-- **Sony's sign-in service:** when you tap **Sign in to PSN** while linking a console, you sign in on Sony's own page so iPlay5 can look up the PSN account ID that Remote Play linking needs. iPlay5 keeps the account ID and doesn't keep your password or sign-in token. Sony's [privacy policy](https://www.playstation.com/legal/privacy-policy/) covers that sign-in.
+- **Sony's sign-in service:** when you tap **Sign in to PSN** while linking a console, you sign in on Sony's own page so Couchlink can look up the PSN account ID that Remote Play linking needs. Couchlink keeps the account ID and doesn't keep your password or sign-in token. Sony's [privacy policy](https://www.playstation.com/legal/privacy-policy/) covers that sign-in.
 
 Nothing is sent anywhere else.
 
@@ -27,8 +27,8 @@ Nothing is sent anywhere else.
 
 ## Children
 
-iPlay5 doesn't knowingly collect data from anyone, including children, because it doesn't collect data at all.
+Couchlink doesn't knowingly collect data from anyone, including children, because it doesn't collect data at all.
 
 ## Changes and contact
 
-If this policy changes, the updated version will be published on this page, and its history is in the [GitHub repository](https://github.com/reefbarman/iPlay5/commits/main/docs/privacy.md). For questions, open an [issue on GitHub](https://github.com/reefbarman/iPlay5/issues).
+If this policy changes, the updated version will be published on this page, and its history is in the [GitHub repository](https://github.com/bad1dea/Couchlink/commits/main/docs/privacy.md). For questions, open an [issue on GitHub](https://github.com/bad1dea/Couchlink/issues).

@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>iPlay5</string>
+	<string>Couchlink</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -33,8 +33,8 @@
 	<true/>
 	<key>GCSupportsGameMode</key>
 	<true/>
-	<key>IPlay5SourceRef</key>
-	<string>$(IPLAY5_SOURCE_REF)</string>
+	<key>CouchlinkSourceRef</key>
+	<string>$(COUCHLINK_SOURCE_REF)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>LSApplicationCategoryType</key>
@@ -44,9 +44,9 @@
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<true/>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>iPlay5 finds and connects to your PS5 on the local network for Remote Play.</string>
+	<string>Couchlink finds and connects to your PS5 on the local network for Remote Play.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>iPlay5 sends your voice to your PS5 for game and party chat when Microphone is on in settings.</string>
+	<string>Couchlink sends your voice to your PS5 for game and party chat when Microphone is on in settings.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

@@ -1,15 +1,17 @@
-<p align="center"><img src="App/Assets.xcassets/AppIcon.appiconset/AppIcon.png" width="128" alt="iPlay5, a PS5 Remote Play app for iPhone and iPad"></p>
+<p align="center"><img src="App/Assets.xcassets/AppIcon.appiconset/AppIcon.png" width="128" alt="Couchlink, a PS5 Remote Play app for iPhone and iPad"></p>
 
-# iPlay5: PS5 Remote Play for iPhone and iPad
+# Couchlink: PS5 Remote Play for iPhone and iPad
 
-iPlay5 is a free, open-source PS5 Remote Play app for iPhone and iPad. Stream your PlayStation 5 over your local network (or from away with port forwarding) with DualSense haptics and adaptive triggers, gyro aiming, HDR and up to 1080p60. It's built on [chiaki-ng](https://github.com/streetpea/chiaki-ng)'s core, tuned for the iPhone Duo's near-square inner screen, and works on any iPhone or iPad running iOS 17 or later. Install it by sideloading with AltStore, SideStore or Sideloadly.
+Couchlink is a free, open-source PS5 Remote Play app for iPhone and iPad. Stream your PlayStation 5 over your local network (or from away with port forwarding) with DualSense haptics and adaptive triggers, gyro aiming, HDR and up to 1080p60. It's built on [chiaki-ng](https://github.com/streetpea/chiaki-ng)'s core, tuned for the iPhone Duo's near-square inner screen, and works on any iPhone or iPad running iOS 17 or later. Install it by sideloading with AltStore, SideStore or Sideloadly.
 
-<p align="center"><img src="docs/images/iphone-duo-hero.webp" width="800" alt="A PS5 game streaming to the iPlay5 Remote Play app on the iPhone Duo with virtual controls visible"></p>
+Couchlink is a fork of [iPlay5](https://github.com/reefbarman/iPlay5) by reefbarman. It adds linking without PSN for jailbroken PS5s (enter or make an account ID, as in chiaki-ng) and a remote address right in the setup, so one console works at home and away.
+
+<p align="center"><img src="docs/images/iphone-duo-hero.webp" width="800" alt="A PS5 game streaming to the Couchlink Remote Play app on the iPhone Duo with virtual controls visible"></p>
 
 > [!IMPORTANT]
 > **Play with a physical controller or virtual controls.** Auto keeps the virtual controls out of the way when you have a supported controller connected, such as a DualSense, Xbox controller, or Backbone. Change this in Settings › Virtual controls.
 >
-> **iPhone Duo recommendation:** the [GameSir G8+](https://gamesir.com/products/g8plus-bluetooth-mobile-controller) **Bluetooth** version works well clipped onto the Duo. Avoid the Apple-specific (USB-C) G8 version, because it doesn't work with the Duo. Pair the G8+ in its iOS mode (blue Home light), where it shows up as "DUOLSHOK 4 Wireless Controller", and iPlay5 uses its built-in gyro for motion controls and gyro aiming.
+> **iPhone Duo recommendation:** the [GameSir G8+](https://gamesir.com/products/g8plus-bluetooth-mobile-controller) **Bluetooth** version works well clipped onto the Duo. Avoid the Apple-specific (USB-C) G8 version, because it doesn't work with the Duo. Pair the G8+ in its iOS mode (blue Home light), where it shows up as "DUOLSHOK 4 Wireless Controller", and Couchlink uses its built-in gyro for motion controls and gyro aiming.
 >
 > **3D-printable shim:** the G8+'s grip can press the Duo's side button and trigger Siri mid-game. I made a free [iPhone Duo shim for the GameSir G8+](https://makerworld.com/en/models/3648382-iphone-duo-shim-for-gamesir-g8-no-siri-presses) on MakerWorld that stops it.
 
@@ -27,29 +29,30 @@ The highlights are below. The [feature guides](docs/README.md) cover everything 
 - **Virtual controls:** floating or fixed sticks, three sizes and adjustable opacity, shown only when you don't have a controller. The touchscreen works as the DualSense touchpad. [Touch and virtual controls](docs/touch-and-virtual-controls.md)
 - **A connection that looks after itself:** Auto bitrate learns what works for each console on each network, Optimise connection suggests settings in one tap, optional network smoothing rides out Wi-Fi stutter, and the stream reconnects after drops and quick app switches. [Connection](docs/connection.md)
 - **Microphone:** game and party chat through the phone's mic, with a mute button on the stream. [Audio](docs/audio.md)
+- **No PSN needed:** link a jailbroken PS5 with an offline account ID, typed in as base64, decimal or hex like chiaki-ng, or made in the app. [Consoles and setup](docs/consoles-and-setup.md#jailbroken-ps5-without-psn)
 - **Easy setup:** finds your PS5 automatically, links with PSN sign-in, wakes it from rest mode, and lets each console have its own settings. [Consoles and setup](docs/consoles-and-setup.md)
-- **Play away from home:** give a console a remote address and iPlay5 uses it when the console isn't on your local network. No PSN internet play needed, but your router has to forward the Remote Play ports. [Consoles and setup](docs/consoles-and-setup.md#playing-away-from-home)
+- **Play away from home:** give a console a remote address and Couchlink uses it when the console isn't on your local network. No PSN internet play needed, but your router has to forward the Remote Play ports. [Consoles and setup](docs/consoles-and-setup.md#playing-away-from-home)
 - **Made for the iPhone Duo:** streams on the inner screen, set up on the outer one, and folding pauses the stream. [iPhone Duo](docs/iphone-duo.md)
 - **Handy extras:** type into PS5 text boxes with the iPhone keyboard, battery and temperature in the stream menu, and screenshots saved to Files. [The stream screen](docs/stream-screen.md)
 
 ## Install
 
-iPlay5 isn't on the App Store. You install the `.ipa` from [Releases](https://github.com/reefbarman/iPlay5/releases) yourself with a sideloading tool, signed with your own Apple ID. A free Apple ID is enough because the app needs no special permissions. Free-account apps expire after 7 days unless they're refreshed, which SideStore and AltStore do in the background.
+Couchlink isn't on the App Store. You install the `.ipa` from [Releases](https://github.com/bad1dea/Couchlink/releases) yourself with a sideloading tool, signed with your own Apple ID. A free Apple ID is enough because the app needs no special permissions. Free-account apps expire after 7 days unless they're refreshed, which SideStore and AltStore do in the background.
 
-**SideStore or AltStore (recommended, gets updates):** add this source, then install iPlay5 from it:
+**SideStore or AltStore (recommended, gets updates):** add this source, then install Couchlink from it:
 
 ```
-https://raw.githubusercontent.com/reefbarman/iPlay5/main/altstore-source.json
+https://raw.githubusercontent.com/bad1dea/Couchlink/main/altstore-source.json
 ```
 
-**Sideloadly or another signer:** download `iPlay5.ipa` from the latest release and install it as you would any other IPA.
+**Sideloadly or another signer:** download `Couchlink.ipa` from the latest release and install it as you would any other IPA.
 
 **Developer account:** if you have a paid Apple Developer account, you can build from source (below) and the app lasts a year.
 
 ## First run
 
 1. Put the PS5 and phone on the same network. On the PS5, enable **Settings › System › Remote Play › Enable Remote Play**. To wake it from rest mode, also turn on **Settings › System › Power Saving › Features Available in Rest Mode › Stay Connected to the Internet** and **Enable Turning On PS5 from Network**.
-2. Open iPlay5 and allow **Local Network** access when asked. Tap **+**.
+2. Open Couchlink and allow **Local Network** access when asked. Tap **+**.
 3. Your PS5 should appear under Console. If it doesn't, use **Enter IP address manually**.
 4. Tap **Sign in to PSN** to fill in your account ID. If your passkey or password manager doesn't work in the sign-in window, use the **Safari** option and paste the URL you end up on.
 5. On the PS5, open **Settings › System › Remote Play › Link Device**, enter the PIN in the app and tap **Link**.
@@ -67,7 +70,7 @@ Open **Controls Guide** from Settings › Controller or the in-stream menu. The 
 
 ## Reporting a problem
 
-Right after the problem happens (without closing the app), open **Settings › Share diagnostics** (also at the bottom of the stream menu) and attach the file to a [GitHub issue](https://github.com/reefbarman/iPlay5/issues/new). It has your phone model, screen details, settings and the app's logs since it was opened. IP addresses, keys, account IDs and console names are removed. It's plain text, so you can check it before sending. [Help and troubleshooting](docs/troubleshooting.md) has more tips, including the Controller Test and known limitations.
+Right after the problem happens (without closing the app), open **Settings › Share diagnostics** (also at the bottom of the stream menu) and attach the file to a [GitHub issue](https://github.com/bad1dea/Couchlink/issues/new). It has your phone model, screen details, settings and the app's logs since it was opened. IP addresses, keys, account IDs and console names are removed. It's plain text, so you can check it before sending. [Help and troubleshooting](docs/troubleshooting.md) has more tips, including the Controller Test and known limitations.
 
 ## Build from source
 
@@ -75,15 +78,15 @@ Needs a Mac with Xcode 16 or later and Homebrew.
 
 ```sh
 brew install cmake ninja xcodegen
-git clone --recursive https://github.com/reefbarman/iPlay5.git
-cd iPlay5
+git clone --recursive https://github.com/bad1dea/Couchlink.git
+cd Couchlink
 scripts/build-chiaki.sh                                 # -> Frameworks/ChiakiKit.xcframework
 cp Config/Local.xcconfig.example Config/Local.xcconfig  # set your team ID and a bundle ID
-xcodegen generate                                       # -> iPlay5.xcodeproj
-open iPlay5.xcodeproj                                   # run on your phone
+xcodegen generate                                       # -> Couchlink.xcodeproj
+open Couchlink.xcodeproj                                   # run on your phone
 ```
 
-To build the same unsigned IPA the releases use, run `scripts/package-ipa.sh`, which writes `build/iPlay5.ipa`. To publish a release, push a `v*` tag. The release workflow builds the IPA, attaches it to a GitHub release and adds it to `altstore-source.json`.
+To build the same unsigned IPA the releases use, run `scripts/package-ipa.sh`, which writes `build/Couchlink.ipa`. To publish a release, push a `v*` tag. The release workflow builds the IPA, attaches it to a GitHub release and adds it to `altstore-source.json`.
 
 ### Layout
 
@@ -105,8 +108,8 @@ To build the same unsigned IPA the releases use, run `scripts/package-ipa.sh`, w
 - The Takion v20 support is ported from [P5M](https://github.com/beecrepaldi-afk/P5M-mac) (AGPL-3.0), the first open-source client to work out the v20 changes.
 - Also bundled: [Mbed TLS](https://github.com/Mbed-TLS/mbedtls) (Apache-2.0), [Opus](https://opus-codec.org) (BSD), and nanopb and jerasure through chiaki-ng.
 
-iPlay5 is licensed under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-only), the same as chiaki-ng. If you distribute a modified build, you must make its source available under the same license. The app lists every bundled component and its licence under **Settings › About › Licences**, and [Licences and source code](docs/licensing.md) explains how to get the source for any version.
+Couchlink is licensed under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-only), the same as chiaki-ng. If you distribute a modified build, you must make its source available under the same license. The app lists every bundled component and its licence under **Settings › About › Licences**, and [Licences and source code](docs/licensing.md) explains how to get the source for any version.
 
-iPlay5 collects no data. It has no accounts, analytics or ads, and only talks to your PS5 and Sony's sign-in page. See the [privacy policy](docs/privacy.md).
+Couchlink collects no data. It has no accounts, analytics or ads, and only talks to your PS5 and Sony's sign-in page. See the [privacy policy](docs/privacy.md).
 
 `App/Resources/Licenses` holds the licence texts the app shows. They're copied from the submodules by `scripts/update-licenses.sh`, so run it after bumping a submodule and commit any changes.

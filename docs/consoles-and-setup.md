@@ -7,28 +7,38 @@ On the PS5:
 - **Settings › System › Remote Play › Enable Remote Play.**
 - To wake it from rest mode, also turn on **Settings › System › Power Saving › Features Available in Rest Mode › Stay Connected to the Internet** and **Enable Turning On PS5 from Network**.
 
-Put the phone and PS5 on the same network. Allow **Local Network** access when iPlay5 asks for it.
+Put the phone and PS5 on the same network. Allow **Local Network** access when Couchlink asks for it.
 
 ## Adding a console
 
 Tap **+** on the console list.
 
-1. **Console:** iPlay5 looks for PS5s on your Wi-Fi and lists them. It searches each address on your subnet directly, so it doesn't need Apple's multicast permission. If yours doesn't appear, use **Enter IP address manually**.
+1. **Console:** Couchlink looks for PS5s on your Wi-Fi and lists them. It searches each address on your subnet directly, so it doesn't need Apple's multicast permission. If yours doesn't appear, use **Enter IP address manually**.
 2. **PSN account:** tap **Sign in to PSN** to fill in your account ID. Signing in only looks up the ID the PS5 needs for linking. Your password and login aren't stored.
-   - If your passkey or password manager doesn't work in the sign-in window, use **Passkey or password manager not working? Use Safari**. Sign in there, copy the URL of the blank or error page you land on, and paste it back into iPlay5. The code in that URL only works once and expires after a few minutes.
+   - If your passkey or password manager doesn't work in the sign-in window, use **Passkey or password manager not working? Use Safari**. Sign in there, copy the URL of the blank or error page you land on, and paste it back into Couchlink. The code in that URL only works once and expires after a few minutes.
 3. **Link code:** on the PS5, open **Settings › System › Remote Play › Link Device** and enter the PIN it shows. Tap **Link**.
 
 Linking the same console again replaces its old keys.
+
+## Jailbroken PS5 without PSN
+
+A PS5 links with an account ID. Signing in to PSN only looks that ID up, so a console with no PSN account can link too, as in chiaki-ng:
+
+1. On the PS5, activate the user offline with an account ID, using an offline account activation tool on the jailbroken console. If you don't have an ID yet, tap **No PSN: make an offline ID** in Couchlink first and activate that number.
+2. In Couchlink, enter the same ID under **Account ID**. Base64 (`AbCdEfGhIjk=`), the decimal number, or hex starting with `0x` all work. Couchlink shows the ID in all three forms so you can compare it with what the console shows.
+3. Turn on Remote Play on the PS5, open **Link Device**, enter the PIN and tap **Link**.
+
+Add a **Remote address** on the same screen to use the console away from home as well (see below).
 
 ## The console list
 
 Each console shows its status:
 
 - **Ready**, or the name of the game that's running.
-- **Rest mode** (orange moon). Tap **Wake**, and iPlay5 connects as soon as the console is up.
+- **Rest mode** (orange moon). Tap **Wake**, and Couchlink connects as soon as the console is up.
 - **Not found** when it isn't answering. While waking, it shows **Waking…**.
 
-iPlay5 follows a console if its IP address changes on your network, and reconnecting always uses its current address.
+Couchlink follows a console if its IP address changes on your network, and reconnecting always uses its current address.
 
 **With a controller:** the d-pad or left stick moves between consoles, and ✕ (or A) wakes or plays the selected one. The Play and Wake buttons show which button to press.
 
@@ -44,7 +54,7 @@ Open a console's settings (swipe left › **Settings**, or long-press › **Cons
 
 ## Playing away from home
 
-iPlay5 doesn't use PSN's internet play. Instead, each console can have a **Remote address** in its console settings: your home's public IP or a dynamic DNS name.
+Couchlink doesn't use PSN's internet play. Instead, each console can have a **Remote address** in its console settings: your home's public IP or a dynamic DNS name.
 
 - When the console isn't found on the local network, Play and Wake use the remote address. The console list shows it with a globe icon, and the console's Ready/Standby status is checked over it too.
 - Your router must forward **TCP 9295** and **UDP 9295, 9296, 9297 and 9302** to the PS5. Give the PS5 a reserved local IP so the forwarding keeps pointing at it.

@@ -1,4 +1,4 @@
-// Extra mbedtls 3.6 options for iPlay5, applied to mbedtls and chiaki alike via
+// Extra mbedtls 3.6 options for Couchlink, applied to mbedtls and chiaki alike via
 // MBEDTLS_USER_CONFIG_FILE (see CMakeLists.txt) so both see the same structs.
 
 // chiaki's ecdh.c uses the classic mbedtls_ecdh_context layout (grp, d, Q, Qp, z

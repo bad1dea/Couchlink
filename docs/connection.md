@@ -8,14 +8,14 @@ Settings, below Video. On by default.
 
 Remembers the bitrate that works for each console on each Wi-Fi network, so you don't have to keep tuning it.
 
-- A network iPlay5 hasn't seen starts at your **Starting bitrate** (the Bitrate slider).
+- A network Couchlink hasn't seen starts at your **Starting bitrate** (the Bitrate slider).
 - After 3 minutes or more of smooth play, the next session starts about a fifth higher, up to 100 Mbps (or your starting bitrate if that's higher).
 - After a session of 60 seconds or more that dropped video, the next one starts a quarter lower, and that becomes a ceiling. Three clean sessions just under a ceiling clear it.
 - It never changes the bitrate mid-game.
 - Moving the bitrate slider while you play, or applying an Optimise connection suggestion, sets the bitrate for that network. In the stream menu the slider is labelled **Bitrate on this network**.
 - **Forget learned bitrates** clears everything it has learned.
 
-Networks are told apart by the phone's Wi-Fi subnet, so iPlay5 doesn't need location access to read the network name.
+Networks are told apart by the phone's Wi-Fi subnet, so Couchlink doesn't need location access to read the network name.
 
 ## Optimise connection
 
@@ -41,7 +41,7 @@ Offers the PS5 the newer stream protocol that recent official apps use. The cons
 
 ## Reconnecting
 
-- **When a working stream drops,** iPlay5 shows **Connection lost. Reconnecting…** and tries up to three times.
+- **When a working stream drops,** Couchlink shows **Connection lost. Reconnecting…** and tries up to three times.
 - **When you change a setting that needs a new connection** (resolution, frame rate, bitrate, codec, HDR, network smoothing, Takion v20), it waits 5 seconds, because the PS5 needs time to let go of the old connection, then keeps retrying until it connects or you tap **Cancel**. Several quick changes reconnect once.
 - Reconnecting always uses the console's current address, even if it moved since you started.
 - If it can't reconnect, the **Disconnected** screen offers **Reconnect** and **Close**.
@@ -51,4 +51,4 @@ Offers the PS5 the newer stream protocol that recent official apps use. The cons
 The stream stays connected while you're in another app. The picture and controller input pause while you're away.
 
 - With **Settings › Audio › Keep playing in the background** on (the default), the game audio keeps playing and the stream stays connected for as long as you're away. See [Audio](audio.md#keep-playing-in-the-background).
-- With it off, or if another app starts playing audio, iOS gives iPlay5 about 30 seconds (sometimes less). Just before that runs out, iPlay5 disconnects cleanly and reconnects when you come back, instead of showing a frozen picture.
+- With it off, or if another app starts playing audio, iOS gives Couchlink about 30 seconds (sometimes less). Just before that runs out, Couchlink disconnects cleanly and reconnects when you come back, instead of showing a frozen picture.

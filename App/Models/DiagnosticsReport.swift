@@ -16,7 +16,7 @@ struct DiagnosticsReport {
 		let text = redact(summary + "\n\n== Log since the app was opened ==\n" + logs.joined(separator: "\n") + "\n")
 
 		let stamp = Date().formatted(.iso8601.year().month().day().time(includingFractionalSeconds: false).timeSeparator(.omitted))
-		let url = FileManager.default.temporaryDirectory.appendingPathComponent("iPlay5-diagnostics-\(stamp).txt")
+		let url = FileManager.default.temporaryDirectory.appendingPathComponent("Couchlink-diagnostics-\(stamp).txt")
 		try text.write(to: url, atomically: true, encoding: .utf8)
 		return url
 	}
@@ -33,7 +33,7 @@ struct DiagnosticsReport {
 		let settingsJSON = (try? JSONEncoder().encode(settings)).flatMap { String(data: $0, encoding: .utf8) } ?? "?"
 
 		return """
-		== iPlay5 diagnostics ==
+		== Couchlink diagnostics ==
 		App: \(info?["CFBundleShortVersionString"] ?? "?") (\(info?["CFBundleVersion"] ?? "?"))
 		iOS: \(UIDevice.current.systemVersion)
 		Model: \(DeviceLayout.modelIdentifier)

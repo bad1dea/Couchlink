@@ -7,7 +7,7 @@ Any controller iOS supports: DualSense, DualShock 4, Xbox controllers, clip-ons 
 - Buttons are mapped by position, so the bottom face button is always Cross, whatever it's labelled.
 - The Select/View button acts as Create. Turn on **Select button is touchpad click** (Settings › Controller) to make it click the DualSense touchpad instead.
 - Hold **Select + Start** for a second during a stream to open the stream menu.
-- If you start a stream with no controller connected, iPlay5 waits and connects as soon as one turns up. You can also choose **Use virtual controls**, **Connect without controls**, or **Cancel**.
+- If you start a stream with no controller connected, Couchlink waits and connects as soon as one turns up. You can also choose **Use virtual controls**, **Connect without controls**, or **Cancel**.
 - The connecting, reconnecting and error screens respond to the controller: ✕ (or A) reconnects, ○ (or B) cancels or closes.
 - On the console list, the d-pad or left stick picks a console and ✕ (or A) wakes or plays it.
 
@@ -16,7 +16,7 @@ One controller at a time. Local co-op with several controllers isn't supported.
 ## The PS button
 
 - The controller's Home/logo button presses PS.
-- **iOS 27:** iOS keeps the Home button for its Game Overlay until you let apps use it. The first time you stream with a controller, iPlay5 offers to open that setting (**Use Home as the PS button?** › **Open Settings**). You can find it again under **Settings › Controller › Home Button Settings**. Open it with your controller connected.
+- **iOS 27:** iOS keeps the Home button for its Game Overlay until you let apps use it. The first time you stream with a controller, Couchlink offers to open that setting (**Use Home as the PS button?** › **Open Settings**). You can find it again under **Settings › Controller › Home Button Settings**. Open it with your controller connected.
 - For controllers whose Home button doesn't reach apps, tap the **top-left corner** of the stream to reveal an on-screen PS button.
 
 ## Vibration and feedback
@@ -29,7 +29,7 @@ Settings › Controller › Vibration. **Rumble** is the master switch for every
 
 **Faint haptics cutoff** (3% by default, from Off up to 10%) ignores DualSense haptics quieter than that share of full strength, so faint textures don't turn into a constant buzz. If a gentle effect such as a boat or car engine doesn't vibrate at all, lower it. If your controller or phone buzzes when nothing is happening, raise it.
 
-iOS can't play DualSense haptics through the DualSense's own haptic actuators, so iPlay5 turns them into rumble. Very faint haptic textures, which a DualSense on a PS5 barely plays, are ignored so they don't become a constant buzz.
+iOS can't play DualSense haptics through the DualSense's own haptic actuators, so Couchlink turns them into rumble. Very faint haptic textures, which a DualSense on a PS5 barely plays, are ignored so they don't become a constant buzz.
 
 **DualSense**
 - Haptics play on the grips with the game's texture and pitch.
@@ -51,8 +51,8 @@ Settings › Controller › Motion.
 
 - Controllers with a gyro (DualSense, DualShock 4, the GameSir G8+ in its iOS mode, and others iOS reads motion from) send their own motion to the game.
 - **Phone gyro for motion controls** (on by default, **iPad gyro for motion controls** on iPad) uses the device's own gyro for virtual controls and controllers without motion sensors.
-- When the PS5 asks to recentre motion, iPlay5 does.
-- Every gyro reads a little even when it isn't moving, which shows as drift. Whenever the controller is held still for a moment (resting on a table, or steady in your hands), iPlay5 measures that reading and takes it off, for both motion controls and gyro aiming. If the camera drifts right after connecting a controller, hold it still for a second.
+- When the PS5 asks to recentre motion, Couchlink does.
+- Every gyro reads a little even when it isn't moving, which shows as drift. Whenever the controller is held still for a moment (resting on a table, or steady in your hands), Couchlink measures that reading and takes it off, for both motion controls and gyro aiming. If the camera drifts right after connecting a controller, hold it still for a second.
 
 ## Gyro aiming
 

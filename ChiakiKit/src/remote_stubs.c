@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-AGPL-3.0-only-OpenSSL
 //
-// iPlay5 builds chiaki-ng for local-network play only. PSN internet play
+// Couchlink builds chiaki-ng for local-network play only. PSN internet play
 // (remote/holepunch.c) and its certificate recovery helpers (aia*.c) pull in
 // curl, libevent, json-c and miniupnpc, so they are replaced by these stubs.
 // The session code only reaches them when ChiakiConnectInfo.holepunch_session

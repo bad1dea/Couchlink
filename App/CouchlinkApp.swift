@@ -7,7 +7,7 @@ let log = AppLog(subsystem: logSubsystem, category: "app")
 let chiakiLog = AppLog(subsystem: logSubsystem, category: "chiaki")
 
 @main
-struct iPlay5App: App {
+struct CouchlinkApp: App {
 	@UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
 	@State private var consoles = ConsoleStore()
 	@State private var settings = SettingsStore()

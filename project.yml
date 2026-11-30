@@ -1,4 +1,4 @@
-name: iPlay5
+name: Couchlink
 options:
   deploymentTarget:
     iOS: "17.0"
@@ -12,9 +12,9 @@ settings:
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "1"
     # Git ref that Settings › About › Source code links to. Release builds use their tag
-    IPLAY5_SOURCE_REF: main
+    COUCHLINK_SOURCE_REF: main
 targets:
-  iPlay5:
+  Couchlink:
     type: application
     platform: iOS
     sources:
@@ -28,7 +28,7 @@ targets:
       Release: Config/Signing.xcconfig
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: $(IPLAY5_BUNDLE_ID)
+        PRODUCT_BUNDLE_IDENTIFIER: $(COUCHLINK_BUNDLE_ID)
         # iPhone and iPad
         TARGETED_DEVICE_FAMILY: "1,2"
         CODE_SIGN_STYLE: Automatic
@@ -39,10 +39,10 @@ targets:
     info:
       path: App/Info.plist
       properties:
-        CFBundleDisplayName: iPlay5
+        CFBundleDisplayName: Couchlink
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        IPlay5SourceRef: $(IPLAY5_SOURCE_REF)
+        CouchlinkSourceRef: $(COUCHLINK_SOURCE_REF)
         LSRequiresIPhoneOS: true
         # App Store Connect's export compliance answers (standard algorithms via Mbed TLS,
         # not distributed in France) need no documentation, so uploads skip the questions
@@ -65,8 +65,8 @@ targets:
         UIViewControllerBasedStatusBarAppearance: true
         # Lets ProMotion run above 60 Hz
         CADisableMinimumFrameDurationOnPhone: true
-        NSLocalNetworkUsageDescription: iPlay5 finds and connects to your PS5 on the local network for Remote Play.
-        NSMicrophoneUsageDescription: iPlay5 sends your voice to your PS5 for game and party chat when Microphone is on in settings.
+        NSLocalNetworkUsageDescription: Couchlink finds and connects to your PS5 on the local network for Remote Play.
+        NSMicrophoneUsageDescription: Couchlink sends your voice to your PS5 for game and party chat when Microphone is on in settings.
         # Settings › Audio › Keep playing in the background: the game audio carries on in other
         # apps, which keeps the stream connected. Off, the engine is paused so iOS suspends us
         UIBackgroundModes:

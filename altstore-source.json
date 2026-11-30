@@ -1,252 +1,27 @@
 {
-  "name": "iPlay5",
-  "identifier": "io.github.reefbarman.iplay5.source",
+  "name": "Couchlink",
+  "identifier": "io.github.bad1dea.couchlink.source",
   "subtitle": "PS5 Remote Play for iPhone",
-  "description": "Local-network PS5 Remote Play built on chiaki-ng. Releases are published automatically from github.com/reefbarman/iPlay5.",
-  "iconURL": "https://raw.githubusercontent.com/reefbarman/iPlay5/main/App/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
-  "website": "https://github.com/reefbarman/iPlay5",
+  "description": "PS5 Remote Play built on chiaki-ng, with no-PSN linking for jailbroken consoles. Fork of iPlay5. Releases are published automatically from github.com/bad1dea/Couchlink.",
+  "iconURL": "https://raw.githubusercontent.com/bad1dea/Couchlink/main/App/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+  "website": "https://github.com/bad1dea/Couchlink",
   "tintColor": "#2A62E8",
   "apps": [
     {
-      "name": "iPlay5",
-      "bundleIdentifier": "io.github.reefbarman.iplay5",
-      "developerName": "reefbarman",
+      "name": "Couchlink",
+      "bundleIdentifier": "io.github.bad1dea.couchlink",
+      "developerName": "bad1dea",
       "subtitle": "PS5 Remote Play over your local network",
       "localizedDescription": "Play with on-screen virtual controls or a supported controller such as a DualSense, Xbox, Backbone, or GameSir. By default, virtual controls stay out of the way while a controller is connected.\n\nStream your PS5 to your iPhone over Wi-Fi. Hardware HEVC/H.264 decoding with Metal, HDR, up to 1080p60, game controller support with controller or phone gyro, touchscreen as the DualSense touchpad, automatic console discovery and PSN sign-in for linking. Tuned for the iPhone Duo's inner screen, and works on any iPhone running iOS 17 or later.",
-      "iconURL": "https://raw.githubusercontent.com/reefbarman/iPlay5/main/App/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+      "iconURL": "https://raw.githubusercontent.com/bad1dea/Couchlink/main/App/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
       "tintColor": "#2A62E8",
       "category": "entertainment",
       "screenshots": [],
-      "versions": [
-        {
-          "version": "0.14.6",
-          "date": "2026-11-27T07:18:20Z",
-          "downloadURL": "https://github.com/reefbarman/iPlay5/releases/download/v0.14.6/iPlay5.ipa",
-          "size": 6127358,
-          "minOSVersion": "17.0",
-          "localizedDescription": "See the release notes on GitHub."
-        },
-        {
-          "version": "0.14.5",
-          "date": "2026-11-27T07:06:00Z",
-          "downloadURL": "https://github.com/reefbarman/iPlay5/releases/download/v0.14.5/iPlay5.ipa",
-          "size": 6123870,
-          "minOSVersion": "17.0",
-          "localizedDescription": "See the release notes on GitHub."
-        },
-        {
-          "version": "0.14.4",
-          "date": "2026-11-25T07:07:06Z",
-          "downloadURL": "https://github.com/reefbarman/iPlay5/releases/download/v0.14.4/iPlay5.ipa",
-          "size": 6120496,
-          "minOSVersion": "17.0",
-          "localizedDescription": "See the release notes on GitHub."
-        },
-        {
-          "version": "0.14.3",
-          "date": "2026-11-25T04:08:32Z",
-          "downloadURL": "https://github.com/reefbarman/iPlay5/releases/download/v0.14.3/iPlay5.ipa",
-          "size": 6120887,
-          "minOSVersion": "17.0",
-          "localizedDescription": "See the release notes on GitHub."
-        },
-        {
-          "version": "0.14.2",
-          "date": "2026-11-25T00:35:47Z",
-          "downloadURL": "https://github.com/reefbarman/iPlay5/releases/download/v0.14.2/iPlay5.ipa",
-          "size": 6116949,
-          "minOSVersion": "17.0",
-          "localizedDescription": "See the release notes on GitHub."
-        },
-        {
-          "version": "0.14.1",
-          "date": "2026-11-24T22:38:25Z",
-          "downloadURL": "https://github.com/reefbarman/iPlay5/releases/download/v0.14.1/iPlay5.ipa",
-          "size": 6119161,
-          "minOSVersion": "17.0",
-          "localizedDescription": "See the release notes on GitHub."
-        },
-        {
-          "version": "0.14.0",
-          "date": "2026-11-24T07:32:29Z",
-          "downloadURL": "https://github.com/reefbarman/iPlay5/releases/download/v0.14.0/iPlay5.ipa",
-          "size": 6118795,
-          "minOSVersion": "17.0",
-          "localizedDescription": "See the release notes on GitHub."
-        },
-        {
-          "version": "0.13.1",
-          "date": "2026-11-24T01:50:27Z",
-          "downloadURL": "https://github.com/reefbarman/iPlay5/releases/download/v0.13.1/iPlay5.ipa",
-          "size": 6112896,
-          "minOSVersion": "17.0",
-          "localizedDescription": "See the release notes on GitHub."
-        },
-        {
-          "version": "0.13.0",
-          "date": "2026-11-24T01:37:18Z",
-          "downloadURL": "https://github.com/reefbarman/iPlay5/releases/download/v0.13.0/iPlay5.ipa",
-          "size": 6112913,
-          "minOSVersion": "17.0",
-          "localizedDescription": "See the release notes on GitHub."
-        },
-        {
-          "version": "0.12.1",
-          "date": "2026-11-23T04:37:03Z",
-          "downloadURL": "https://github.com/reefbarman/iPlay5/releases/download/v0.12.1/iPlay5.ipa",
-          "size": 6045914,
-          "minOSVersion": "17.0",
-          "localizedDescription": "See the release notes on GitHub."
-        },
-        {
-          "version": "0.12.0",
-          "date": "2026-11-23T03:32:58Z",
-          "downloadURL": "https://github.com/reefbarman/iPlay5/releases/download/v0.12.0/iPlay5.ipa",
-          "size": 6045009,
-          "minOSVersion": "17.0",
-          "localizedDescription": "See the release notes on GitHub."
-        },
-        {
-          "version": "0.11.1",
-          "date": "2026-11-23T02:29:28Z",
-          "downloadURL": "https://github.com/reefbarman/iPlay5/releases/download/v0.11.1/iPlay5.ipa",
-          "size": 4994464,
-          "minOSVersion": "17.0",
-          "localizedDescription": "See the release notes on GitHub."
-        },
-        {
-          "version": "0.11.0",
-          "date": "2026-11-23T02:24:41Z",
-          "downloadURL": "https://github.com/reefbarman/iPlay5/releases/download/v0.11.0/iPlay5.ipa",
-          "size": 4970907,
-          "minOSVersion": "17.0",
-          "localizedDescription": "See the release notes on GitHub."
-        },
-        {
-          "version": "0.10.1",
-          "date": "2026-11-22T23:31:36Z",
-          "downloadURL": "https://github.com/reefbarman/iPlay5/releases/download/v0.10.1/iPlay5.ipa",
-          "size": 2566755,
-          "minOSVersion": "17.0",
-          "localizedDescription": "See the release notes on GitHub."
-        },
-        {
-          "version": "0.10.0",
-          "date": "2026-11-22T23:23:28Z",
-          "downloadURL": "https://github.com/reefbarman/iPlay5/releases/download/v0.10.0/iPlay5.ipa",
-          "size": 2561982,
-          "minOSVersion": "17.0",
-          "localizedDescription": "See the release notes on GitHub."
-        },
-        {
-          "version": "0.9.0",
-          "date": "2026-11-22T12:29:37Z",
-          "downloadURL": "https://github.com/reefbarman/iPlay5/releases/download/v0.9.0/iPlay5.ipa",
-          "size": 2547095,
-          "minOSVersion": "17.0",
-          "localizedDescription": "See the release notes on GitHub."
-        },
-        {
-          "version": "0.8.0",
-          "date": "2026-11-22T09:12:52Z",
-          "downloadURL": "https://github.com/reefbarman/iPlay5/releases/download/v0.8.0/iPlay5.ipa",
-          "size": 2298540,
-          "minOSVersion": "17.0",
-          "localizedDescription": "See the release notes on GitHub."
-        },
-        {
-          "version": "0.7.0",
-          "date": "2026-11-22T08:19:19Z",
-          "downloadURL": "https://github.com/reefbarman/iPlay5/releases/download/v0.7.0/iPlay5.ipa",
-          "size": 2237515,
-          "minOSVersion": "17.0",
-          "localizedDescription": "See the release notes on GitHub."
-        },
-        {
-          "version": "0.6.0",
-          "date": "2026-11-22T03:48:14Z",
-          "downloadURL": "https://github.com/reefbarman/iPlay5/releases/download/v0.6.0/iPlay5.ipa",
-          "size": 2225581,
-          "minOSVersion": "17.0",
-          "localizedDescription": "See the release notes on GitHub."
-        },
-        {
-          "version": "0.5.2",
-          "date": "2026-11-22T00:13:06Z",
-          "downloadURL": "https://github.com/reefbarman/iPlay5/releases/download/v0.5.2/iPlay5.ipa",
-          "size": 2031726,
-          "minOSVersion": "17.0",
-          "localizedDescription": "See the release notes on GitHub."
-        },
-        {
-          "version": "0.5.1",
-          "date": "2026-11-21T23:45:36Z",
-          "downloadURL": "https://github.com/reefbarman/iPlay5/releases/download/v0.5.1/iPlay5.ipa",
-          "size": 2025705,
-          "minOSVersion": "17.0",
-          "localizedDescription": "See the release notes on GitHub."
-        },
-        {
-          "version": "0.5.0",
-          "date": "2026-11-21T23:32:01Z",
-          "downloadURL": "https://github.com/reefbarman/iPlay5/releases/download/v0.5.0/iPlay5.ipa",
-          "size": 2012162,
-          "minOSVersion": "17.0",
-          "localizedDescription": "See the release notes on GitHub."
-        },
-        {
-          "version": "0.4.0",
-          "date": "2026-11-20T22:34:34Z",
-          "downloadURL": "https://github.com/reefbarman/iPlay5/releases/download/v0.4.0/iPlay5.ipa",
-          "size": 1927135,
-          "minOSVersion": "17.0",
-          "localizedDescription": "See the release notes on GitHub."
-        },
-        {
-          "version": "0.3.1",
-          "date": "2026-11-20T07:45:41Z",
-          "downloadURL": "https://github.com/reefbarman/iPlay5/releases/download/v0.3.1/iPlay5.ipa",
-          "size": 1924987,
-          "minOSVersion": "17.0",
-          "localizedDescription": "See the release notes on GitHub."
-        },
-        {
-          "version": "0.3.0",
-          "date": "2026-11-20T05:22:56Z",
-          "downloadURL": "https://github.com/reefbarman/iPlay5/releases/download/v0.3.0/iPlay5.ipa",
-          "size": 1905240,
-          "minOSVersion": "17.0",
-          "localizedDescription": "See the release notes on GitHub."
-        },
-        {
-          "version": "0.2.1",
-          "date": "2026-11-20T04:12:19Z",
-          "downloadURL": "https://github.com/reefbarman/iPlay5/releases/download/v0.2.1/iPlay5.ipa",
-          "size": 1869676,
-          "minOSVersion": "17.0",
-          "localizedDescription": "See the release notes on GitHub."
-        },
-        {
-          "version": "0.2.0",
-          "date": "2026-11-20T03:56:18Z",
-          "downloadURL": "https://github.com/reefbarman/iPlay5/releases/download/v0.2.0/iPlay5.ipa",
-          "size": 1841908,
-          "minOSVersion": "17.0",
-          "localizedDescription": "See the release notes on GitHub."
-        },
-        {
-          "version": "0.1.1",
-          "date": "2026-11-20T03:00:29Z",
-          "downloadURL": "https://github.com/reefbarman/iPlay5/releases/download/v0.1.1/iPlay5.ipa",
-          "size": 1836565,
-          "minOSVersion": "17.0",
-          "localizedDescription": "See the release notes on GitHub."
-        }
-      ],
+      "versions": [],
       "appPermissions": {
         "entitlements": [],
         "privacy": {
-          "NSLocalNetworkUsageDescription": "iPlay5 finds and connects to your PS5 on the local network for Remote Play."
+          "NSLocalNetworkUsageDescription": "Couchlink finds and connects to your PS5 on the local network for Remote Play."
         }
       }
     }

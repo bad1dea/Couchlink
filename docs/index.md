@@ -4,17 +4,17 @@ title: PS5 Remote Play for iPhone and iPad
 ---
 
 <div class="hero">
-  <img class="hero-icon" src="{{ '/images/app-icon.png' | relative_url }}" alt="iPlay5, a PS5 Remote Play app for iPhone and iPad">
+  <img class="hero-icon" src="{{ '/images/app-icon.png' | relative_url }}" alt="Couchlink, a PS5 Remote Play app for iPhone and iPad">
   <h1>PS5 Remote Play for iPhone and iPad</h1>
-  <p class="hero-lead">iPlay5 is a free, open-source Remote Play app for your PlayStation 5, with DualSense haptics, gyro aiming, HDR and up to 1080p60. Tuned for the iPhone Duo, and works on any iPhone or iPad running iOS 17 or later.</p>
+  <p class="hero-lead">Couchlink is a free, open-source Remote Play app for your PlayStation 5, with DualSense haptics, gyro aiming, HDR and up to 1080p60. Tuned for the iPhone Duo, and works on any iPhone or iPad running iOS 17 or later.</p>
   <div class="hero-actions">
-    <a class="btn btn-primary fs-5" href="#install">Install iPlay5</a>
-    <a class="btn fs-5" href="https://github.com/reefbarman/iPlay5">View on GitHub</a>
+    <a class="btn btn-primary fs-5" href="#install">Install Couchlink</a>
+    <a class="btn fs-5" href="https://github.com/bad1dea/Couchlink">View on GitHub</a>
   </div>
 </div>
 
 <div class="hero-shot">
-  <img src="{{ '/images/iphone-duo-hero.webp' | relative_url }}" alt="A PS5 game streaming to the iPlay5 Remote Play app on the iPhone Duo with virtual controls visible">
+  <img src="{{ '/images/iphone-duo-hero.webp' | relative_url }}" alt="A PS5 game streaming to the Couchlink Remote Play app on the iPhone Duo with virtual controls visible">
 </div>
 
 ## Features
@@ -57,7 +57,7 @@ title: PS5 Remote Play for iPhone and iPad
 ## Recommended iPhone Duo setup
 
 <div class="setup-panel">
-  <p><strong>Controller: the <a href="https://gamesir.com/products/g8plus-bluetooth-mobile-controller">GameSir G8+</a> Bluetooth version</strong> clips onto the Duo well. Avoid the Apple-specific (USB-C) G8, because it doesn't work with the Duo. Pair the G8+ in its iOS mode (blue Home light), where it shows up as "DUOLSHOK 4 Wireless Controller", and iPlay5 uses its built-in gyro for motion controls and gyro aiming.</p>
+  <p><strong>Controller: the <a href="https://gamesir.com/products/g8plus-bluetooth-mobile-controller">GameSir G8+</a> Bluetooth version</strong> clips onto the Duo well. Avoid the Apple-specific (USB-C) G8, because it doesn't work with the Duo. Pair the G8+ in its iOS mode (blue Home light), where it shows up as "DUOLSHOK 4 Wireless Controller", and Couchlink uses its built-in gyro for motion controls and gyro aiming.</p>
   <p><strong>Shim:</strong> the G8+'s grip can press the Duo's side button and trigger Siri mid-game. I made a free 3D-printable shim that stops it.</p>
   <div class="setup-actions">
     <a class="btn btn-primary" href="https://makerworld.com/en/models/3648382-iphone-duo-shim-for-gamesir-g8-no-siri-presses">Get the shim on MakerWorld</a>
@@ -68,18 +68,18 @@ title: PS5 Remote Play for iPhone and iPad
 
 ## Install
 
-iPlay5 isn't on the App Store. You sideload it with your own Apple ID, and a free Apple ID is enough.
+Couchlink isn't on the App Store. You sideload it with your own Apple ID, and a free Apple ID is enough.
 
-**SideStore or AltStore (recommended, gets updates):** add this source, then install iPlay5 from it:
+**SideStore or AltStore (recommended, gets updates):** add this source, then install Couchlink from it:
 
 ```
-https://raw.githubusercontent.com/reefbarman/iPlay5/main/altstore-source.json
+https://raw.githubusercontent.com/bad1dea/Couchlink/main/altstore-source.json
 ```
 
-**Sideloadly or another signer:** download `iPlay5.ipa` from the [latest release](https://github.com/reefbarman/iPlay5/releases/latest) and install it as you would any other IPA.
+**Sideloadly or another signer:** download `Couchlink.ipa` from the [latest release](https://github.com/bad1dea/Couchlink/releases/latest) and install it as you would any other IPA.
 
 Then follow [Consoles and setup](consoles-and-setup.md) to link your PS5. Every feature and setting is covered in the guides in the sidebar.
 
 ## Help
 
-Found a bug? [Open an issue](https://github.com/reefbarman/iPlay5/issues/new) with the file from **Settings › Share diagnostics**, and see [Help and troubleshooting](troubleshooting.md) for tips. The [changelog](https://github.com/reefbarman/iPlay5/blob/main/CHANGELOG.md) lists what changed in each release.
+Found a bug? [Open an issue](https://github.com/bad1dea/Couchlink/issues/new) with the file from **Settings › Share diagnostics**, and see [Help and troubleshooting](troubleshooting.md) for tips. The [changelog](https://github.com/bad1dea/Couchlink/blob/main/CHANGELOG.md) lists what changed in each release.

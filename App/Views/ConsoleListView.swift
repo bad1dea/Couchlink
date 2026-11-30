@@ -65,7 +65,7 @@ struct ConsoleListView: View {
 				withAnimation { proxy.scrollTo(id) }
 			}
 			}
-			.navigationTitle("iPlay5")
+			.navigationTitle("Couchlink")
 			.toolbar {
 				ToolbarItem(placement: .topBarLeading) {
 					Button { showingSettings = true } label: { Image(systemName: "gearshape") }

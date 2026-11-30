@@ -29,11 +29,11 @@ fi
 [ -f "$ASC_KEY_PATH" ] || { echo "No API key at $ASC_KEY_PATH" >&2; exit 1; }
 KEY_PATH="$(cd "$(dirname "$ASC_KEY_PATH")" && pwd)/$(basename "$ASC_KEY_PATH")"
 
-BUNDLE_ID="${BUNDLE_ID:-io.github.reefbarman.iplay5}"
+BUNDLE_ID="${BUNDLE_ID:-io.github.bad1dea.couchlink}"
 # Settings › About › Source code links to the tag this build came from
 SOURCE_REF="${SOURCE_REF:-v$VERSION}"
 DERIVED="$ROOT/build/DerivedData-testflight"
-ARCHIVE="$ROOT/build/iPlay5.xcarchive"
+ARCHIVE="$ROOT/build/Couchlink.xcarchive"
 EXPORT="$ROOT/build/testflight"
 EXPORT_OPTIONS="$ROOT/build/ExportOptions-testflight.plist"
 
@@ -48,11 +48,11 @@ AUTH=(
 xcodegen generate
 
 rm -rf "$ARCHIVE" "$EXPORT"
-xcodebuild -project iPlay5.xcodeproj -scheme iPlay5 -configuration Release \
+xcodebuild -project Couchlink.xcodeproj -scheme Couchlink -configuration Release \
 	-destination 'generic/platform=iOS' -derivedDataPath "$DERIVED" \
 	-archivePath "$ARCHIVE" "${AUTH[@]}" \
 	CODE_SIGN_STYLE=Automatic DEVELOPMENT_TEAM="$TEAM_ID" \
-	IPLAY5_BUNDLE_ID="$BUNDLE_ID" IPLAY5_SOURCE_REF="$SOURCE_REF" \
+	COUCHLINK_BUNDLE_ID="$BUNDLE_ID" COUCHLINK_SOURCE_REF="$SOURCE_REF" \
 	MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
 	archive
 
@@ -81,4 +81,4 @@ EOF
 xcodebuild -exportArchive -archivePath "$ARCHIVE" -exportPath "$EXPORT" \
 	-exportOptionsPlist "$EXPORT_OPTIONS" "${AUTH[@]}"
 
-echo "Uploaded iPlay5 $VERSION ($BUILD_NUMBER) to App Store Connect"
+echo "Uploaded Couchlink $VERSION ($BUILD_NUMBER) to App Store Connect"

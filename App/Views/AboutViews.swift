@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Version, source link and licences. iPlay5 is AGPL-3.0, so every build links to
+/// Version, source link and licences. Couchlink is AGPL-3.0, so every build links to
 /// the exact source it was built from (the release tag, or main for local builds).
 enum AppInfo {
 	private static let info = Bundle.main.infoDictionary
@@ -11,17 +11,17 @@ enum AppInfo {
 		return "\(short) (\(build))"
 	}
 
-	static let repository = URL(string: "https://github.com/reefbarman/iPlay5")!
+	static let repository = URL(string: "https://github.com/bad1dea/Couchlink")!
 	/// docs/privacy.md on the GitHub Pages site
-	static let privacyPolicy = URL(string: "https://reefbarman.github.io/iPlay5/privacy.html")!
+	static let privacyPolicy = URL(string: "https://bad1dea.github.io/Couchlink/privacy.html")!
 
 	static var sourceURL: URL {
-		let ref = (info?["IPlay5SourceRef"] as? String).flatMap { $0.isEmpty || $0.hasPrefix("$(") ? nil : $0 } ?? "main"
+		let ref = (info?["CouchlinkSourceRef"] as? String).flatMap { $0.isEmpty || $0.hasPrefix("$(") ? nil : $0 } ?? "main"
 		return repository.appending(path: "tree/\(ref)")
 	}
 }
 
-/// Something bundled into iPlay5, with its licence text in Resources/Licenses
+/// Something bundled into Couchlink, with its licence text in Resources/Licenses
 struct OpenSourceComponent: Identifiable {
 	let name: String
 	let license: String
@@ -33,20 +33,20 @@ struct OpenSourceComponent: Identifiable {
 
 	static let all: [OpenSourceComponent] = [
 		.init(
-			name: "iPlay5", license: "AGPL-3.0-only",
-			notice: "Copyright reefbarman and iPlay5 contributors.",
-			url: AppInfo.repository, file: "iPlay5"),
+			name: "Couchlink", license: "AGPL-3.0-only",
+			notice: "Copyright reefbarman and iPlay5 contributors. Couchlink changes copyright bad1dea.",
+			url: AppInfo.repository, file: "Couchlink"),
 		.init(
 			name: "chiaki-ng", license: "AGPL-3.0-only",
-			notice: "Copyright Florian Märkl and the Chiaki contributors, and streetpea and the chiaki-ng contributors. iPlay5 is built on chiaki-ng's Remote Play library.",
+			notice: "Copyright Florian Märkl and the Chiaki contributors, and streetpea and the chiaki-ng contributors. Couchlink is built on chiaki-ng's Remote Play library.",
 			url: URL(string: "https://github.com/streetpea/chiaki-ng")!, file: "chiaki-ng"),
 		.init(
 			name: "P5M", license: "AGPL-3.0",
-			notice: "Copyright the P5M contributors. iPlay5's Takion v20 support is ported from P5M.",
+			notice: "Copyright the P5M contributors. Couchlink's Takion v20 support is ported from P5M.",
 			url: URL(string: "https://github.com/beecrepaldi-afk/P5M-mac")!, file: "AGPL-3.0"),
 		.init(
 			name: "Mbed TLS", license: "Apache-2.0",
-			notice: "Copyright The Mbed TLS Contributors. iPlay5 uses Mbed TLS under the Apache License 2.0.",
+			notice: "Copyright The Mbed TLS Contributors. Couchlink uses Mbed TLS under the Apache License 2.0.",
 			url: URL(string: "https://github.com/Mbed-TLS/mbedtls")!, file: "MbedTLS"),
 		.init(
 			name: "Opus", license: "BSD-3-Clause",
@@ -84,7 +84,7 @@ struct AboutSection: View {
 		} header: {
 			Text("About")
 		} footer: {
-			Text("iPlay5 is free software under the GNU Affero General Public License v3. You can get its source, change it and share it under the same licence. Not affiliated with or endorsed by Sony Interactive Entertainment.")
+			Text("Couchlink is free software under the GNU Affero General Public License v3. You can get its source, change it and share it under the same licence. Not affiliated with or endorsed by Sony Interactive Entertainment.")
 		}
 	}
 }

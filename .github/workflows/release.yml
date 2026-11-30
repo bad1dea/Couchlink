@@ -40,8 +40,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" build/iPlay5.ipa --title "iPlay5 $GITHUB_REF_NAME" --generate-notes \
-            || gh release upload "$GITHUB_REF_NAME" build/iPlay5.ipa --clobber
+          gh release create "$GITHUB_REF_NAME" build/Couchlink.ipa --title "Couchlink $GITHUB_REF_NAME" --generate-notes \
+            || gh release upload "$GITHUB_REF_NAME" build/Couchlink.ipa --clobber
 
       - name: Update sideload source
         run: |
@@ -49,8 +49,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin main
           git checkout -B main origin/main
-          scripts/update-source.sh "${GITHUB_REF_NAME#v}" build/iPlay5.ipa \
-            "https://github.com/${{ github.repository }}/releases/download/${GITHUB_REF_NAME}/iPlay5.ipa"
+          scripts/update-source.sh "${GITHUB_REF_NAME#v}" build/Couchlink.ipa \
+            "https://github.com/${{ github.repository }}/releases/download/${GITHUB_REF_NAME}/Couchlink.ipa"
           git add altstore-source.json
           git commit -m "chore: add ${GITHUB_REF_NAME} to sideload source"
           git push origin main

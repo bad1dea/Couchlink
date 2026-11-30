@@ -3,7 +3,7 @@
 //
 //   scripts/fgcapture/run.sh CAPTURE_DIR [--out DIR] [--crop X,Y,W,H] [--from SEQ] [--to SEQ]
 //
-// CAPTURE_DIR is a folder from Files › iPlay5 › Frame captures (copy it over
+// CAPTURE_DIR is a folder from Files › Couchlink › Frame captures (copy it over
 // with Finder or AirDrop). PNGs go to CAPTURE_DIR/png unless --out is given,
 // named like the raw files (000123-real.png, 000124-generated.png). --crop
 // cuts out a region in luma pixels, for a close look at small detail.

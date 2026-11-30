@@ -34,7 +34,7 @@ When the PS5 opens a text box (search, messages, Wi-Fi passwords), a **Type on y
 In the stream menu:
 
 - **Marketing screenshot mode** keeps the virtual controls and shortcuts visible while you frame the shot.
-- **Save screenshot** saves a PNG of the stream to **Files › On My iPhone › iPlay5** (**On My iPad** on iPad), then returns the controls to normal.
+- **Save screenshot** saves a PNG of the stream to **Files › On My iPhone › Couchlink** (**On My iPad** on iPad), then returns the controls to normal.
 
 ## Screens you might see
 

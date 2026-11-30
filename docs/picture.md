@@ -42,7 +42,7 @@ Settings › Display › Frame generation, or the **FG** button in the bottom-ri
 
 - Makes an in-between frame for each pair the PS5 sends, so 30 fps looks like 60 and 60 like 120. It costs half a frame of extra delay.
 - 60 fps streams need the 120 Hz screen.
-- 30 fps games in a 60 fps stream send each frame twice. iPlay5 spots a steady repeat pattern and generates from 30 to 60 instead.
+- 30 fps games in a 60 fps stream send each frame twice. Couchlink spots a steady repeat pattern and generates from 30 to 60 instead.
 - It skips the in-between frame across stream hitches, blends on fades instead of inventing motion, and keeps map icons and labels steady.
 - If the phone can't keep up (for example when it gets warm), it steps its quality down and back up when there's room.
 - Advanced stats show what it's doing.
