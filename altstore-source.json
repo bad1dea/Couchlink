@@ -17,7 +17,16 @@
       "tintColor": "#2A62E8",
       "category": "entertainment",
       "screenshots": [],
-      "versions": [],
+      "versions": [
+        {
+          "version": "0.15.0",
+          "date": "2026-11-30T02:56:02Z",
+          "downloadURL": "https://github.com/bad1dea/Couchlink/releases/download/v0.15.0/Couchlink.ipa",
+          "size": 6136048,
+          "minOSVersion": "17.0",
+          "localizedDescription": "See the release notes on GitHub."
+        }
+      ],
       "appPermissions": {
         "entitlements": [],
         "privacy": {
