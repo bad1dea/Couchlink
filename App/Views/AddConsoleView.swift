@@ -113,7 +113,7 @@ struct AddConsoleView: View {
 			Text(manualEntry
 				? "Find it on the PS5 under Settings › System › System Software › Console Information."
 				: "The PS5 needs to be on, or in rest mode with Remote Play enabled, and on the same Wi-Fi.")
-				+ Text(" The remote address (your public IP or a dynamic DNS name) is used when the console isn't on the local network."))
+				+ Text(" The remote address (your public IP or a dynamic DNS name) is used when the console isn't on the local network.")
 		}
 	}
 
