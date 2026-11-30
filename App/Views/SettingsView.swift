@@ -663,7 +663,7 @@ struct ConsoleSettingsView: View {
 					} header: {
 						Text("Remote address")
 					} footer: {
-						Text("For playing away from home without PSN. When \(console.name) isn't found on the local network, the app uses this address instead, such as your home's public IP or a dynamic DNS name. Tap "Use this network's public IP" while at home to fill it in. With Tailscale or Headscale routing the home network, enter \(console.name)'s local IP here instead and skip the port forwards. Your router needs to forward TCP 9295 and UDP 9295, 9296, 9297 and 9302 to \(console.name), which should have a reserved local IP. IPv4 only.")
+						Text("For playing away from home without PSN. When \(console.name) isn't found on the local network, the app uses this address instead, such as your home's public IP or a dynamic DNS name. Tap Use this network's public IP while at home to fill it in. With Tailscale or Headscale routing the home network, enter \(console.name)'s local IP here instead and skip the port forwards. Your router needs to forward TCP 9295 and UDP 9295, 9296, 9297 and 9302 to \(console.name), which should have a reserved local IP. IPv4 only.")
 					}
 					Section {
 						Toggle("Home settings", isOn: custom)
