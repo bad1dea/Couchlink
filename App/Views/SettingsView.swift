@@ -524,8 +524,52 @@ struct ConsoleSettingsView: View {
 	/// Saved when editing ends rather than per keystroke, so the status poller
 	/// doesn't restart for every character
 	@State private var remoteHost = ""
+	@State private var checking = false
+	@State private var checkResult: RemoteCheck.Result?
+	@State private var fetchingIP = false
+	@State private var ipError = false
 
 	private var console: Console? { consoles.consoles.first { $0.id == consoleID } }
+
+	private func testRemote() {
+		saveRemoteHost()
+		let host = remoteHost.trimmingCharacters(in: .whitespacesAndNewlines)
+		guard !host.isEmpty else { return }
+		checking = true
+		checkResult = nil
+		Task {
+			let result = await RemoteCheck.run(host: host)
+			await MainActor.run {
+				checkResult = result
+				checking = false
+			}
+		}
+	}
+
+	private func usePublicIP() {
+		fetchingIP = true
+		ipError = false
+		Task {
+			let ip = await PublicIP.current()
+			await MainActor.run {
+				fetchingIP = false
+				if let ip {
+					remoteHost = ip
+					saveRemoteHost()
+				} else {
+					ipError = true
+				}
+			}
+		}
+	}
+
+	private func statusLine(_ result: RemoteCheck.Result) -> String {
+		switch result.status {
+		case .ready: "Status port (UDP 9302): answered, console on" + (result.consoleName.map { " (\($0))" } ?? "")
+		case .standby: "Status port (UDP 9302): answered, rest mode"
+		default: "Status port (UDP 9302): no answer"
+		}
+	}
 
 	private func saveRemoteHost() {
 		guard var console else { return }
@@ -592,10 +636,34 @@ struct ConsoleSettingsView: View {
 							.autocorrectionDisabled()
 							.submitLabel(.done)
 							.onSubmit(saveRemoteHost)
+						Button {
+							testRemote()
+						} label: {
+							if checking { ProgressView("Testing…") } else { Label("Test remote address", systemImage: "antenna.radiowaves.left.and.right") }
+						}
+						.disabled(checking || remoteHost.trimmingCharacters(in: .whitespaces).isEmpty)
+						if let result = checkResult {
+							VStack(alignment: .leading, spacing: 4) {
+								Text(statusLine(result))
+								Text("Session port (TCP 9295): " + (result.sessionPortOpen ? "open" : "no answer"))
+								Text(result.status != nil && result.sessionPortOpen
+									? "Looks good: Play can reach \(console.name) here."
+									: "Not reachable yet. Check the port forwards, or test from mobile data: many routers don't loop their own public address back to the home network.")
+									.foregroundStyle(result.status != nil && result.sessionPortOpen ? .green : .orange)
+							}
+							.font(.caption)
+						}
+						Button {
+							usePublicIP()
+						} label: {
+							if fetchingIP { ProgressView("Looking up…") } else { Label("Use this network's public IP", systemImage: "house") }
+						}
+						.disabled(fetchingIP)
+						if ipError { Text("Couldn't look up the public IP.").font(.caption).foregroundStyle(.red) }
 					} header: {
 						Text("Remote address")
 					} footer: {
-						Text("For playing away from home without PSN. When \(console.name) isn't found on the local network, the app uses this address instead, such as your home's public IP or a dynamic DNS name. Your router needs to forward TCP 9295 and UDP 9295, 9296, 9297 and 9302 to \(console.name), which should have a reserved local IP. IPv4 only.")
+						Text("For playing away from home without PSN. When \(console.name) isn't found on the local network, the app uses this address instead, such as your home's public IP or a dynamic DNS name. Tap "Use this network's public IP" while at home to fill it in. With Tailscale or Headscale routing the home network, enter \(console.name)'s local IP here instead and skip the port forwards. Your router needs to forward TCP 9295 and UDP 9295, 9296, 9297 and 9302 to \(console.name), which should have a reserved local IP. IPv4 only.")
 					}
 					Section {
 						Toggle("Home settings", isOn: custom)

@@ -65,4 +65,12 @@ Couchlink doesn't use PSN's internet play. Instead, each console can have a **Re
 - IPv4 only.
 - Remote addresses are removed from shared diagnostics reports.
 
+- **Test remote address** in the console's settings tries the status port (UDP 9302) and the session port (TCP 9295) at that address. Test from mobile data: many routers don't loop their own public address back to the home network.
+- **Use this network's public IP** fills in your home's public IP while you're at home. If it later changes, Couchlink notices when you open it at home and offers to update it.
+- **No port forwards with Tailscale or Headscale:** if a machine at home routes the PS5's address onto your tailnet, enter the PS5's local IP as the remote address. On mobile data the console then counts as away, so the away settings apply.
+
 Away from home your connection is usually slower and less steady, so a lower bitrate, [Auto bitrate](connection.md#auto-bitrate) and [network smoothing](connection.md#smooth-network-hiccups) help.
+
+## Shortcuts and Siri
+
+**Play console** is in the Shortcuts app: it opens Couchlink, wakes the console if it's resting and starts playing. Say "Play Couchlink" to Siri, or put it on the Home Screen or the Action button. Leave the console empty for the first one.

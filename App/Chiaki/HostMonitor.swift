@@ -33,7 +33,10 @@ final class HostMonitor {
 	/// Whether to dial this console's remote address: it has one and isn't
 	/// answering on the local network.
 	func usesRemote(_ console: Console) -> Bool {
-		console.remoteAddress != nil && !answeringLocally(console.id)
+		guard console.remoteAddress != nil else { return false }
+		// On mobile data the console can still answer at its local address through a Tailscale/Headscale
+		// route; that is still away, so the away settings apply
+		return !answeringLocally(console.id) || LocalNetwork.currentKey() == nil
 	}
 
 	private func answeringLocally(_ id: UUID) -> Bool {

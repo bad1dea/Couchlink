@@ -15,6 +15,15 @@ struct ConsoleListView: View {
 	@State private var consoleSettings: Console?
 	@State private var waking: UUID?
 	@State private var selection: UUID?
+	@State private var pending = PendingPlay.shared
+	/// A console whose remote address is an old public IP of this network, and the current one
+	@State private var ipChange: IPChange?
+
+	struct IPChange: Identifiable {
+		let console: Console
+		let newIP: String
+		var id: UUID { console.id }
+	}
 
 	/// The controller only drives the list when nothing is covering it
 	private var gamepadActive: Bool {
@@ -83,6 +92,22 @@ struct ConsoleListView: View {
 			.fullScreenCover(item: $playing) { console in
 				StreamView(console: console, remote: playingRemote)
 			}
+			.alert(item: $ipChange) { change in
+				Alert(
+					title: Text("Home IP changed"),
+					message: Text("\(change.console.name)'s remote address is \(change.console.remoteHost ?? ""), but this network is now seen as \(change.newIP). Update it so playing away keeps working?"),
+					primaryButton: .default(Text("Update")) {
+						var console = change.console
+						console.remoteHost = change.newIP
+						store.update(console)
+					},
+					secondaryButton: .cancel(Text("Not now")))
+			}
+		}
+		.onChange(of: pending.request) { _, _ in handlePlayRequest() }
+		.task {
+			handlePlayRequest()
+			await checkHomeIP()
 		}
 		.onAppear {
 			monitor.sync(with: store.consoles)
@@ -127,6 +152,41 @@ struct ConsoleListView: View {
 				connect(console)
 			}
 		}
+	}
+
+	/// Play from Shortcuts or Siri: the named console (or the first), woken first if it's resting
+	private func handlePlayRequest() {
+		guard pending.request != nil, playing == nil, let request = pending.take() else { return }
+		guard let console = store.consoles.first(where: { $0.id == request.console }) ?? store.consoles.first else { return }
+		selection = console.id
+		Task { @MainActor in
+			// Give the status poll a moment after a cold start
+			for _ in 0..<20 where monitor.statuses[console.id] == nil {
+				try? await Task.sleep(nanoseconds: 150_000_000)
+			}
+			if monitor.statuses[console.id]?.state == .standby { wake(console) } else { connect(console) }
+		}
+	}
+
+	/// At home (the console answers locally, phone on Wi-Fi): warn when a console's remote address is a public IP
+	/// that no longer matches this network's
+	private func checkHomeIP() async {
+		try? await Task.sleep(nanoseconds: 3_000_000_000)
+		guard LocalNetwork.currentKey() != nil else { return }
+		let candidates = store.consoles.filter { console in
+			guard let remote = console.remoteAddress, PublicIP.isIPv4(remote), !Self.isPrivate(remote) else { return false }
+			return monitor.statuses[console.id] != nil && !monitor.usesRemote(console)
+		}
+		guard !candidates.isEmpty, let ip = await PublicIP.current() else { return }
+		if let stale = candidates.first(where: { $0.remoteAddress != ip }) {
+			ipChange = IPChange(console: stale, newIP: ip)
+		}
+	}
+
+	private static func isPrivate(_ ip: String) -> Bool {
+		let p = ip.split(separator: ".").compactMap { Int($0) }
+		guard p.count == 4 else { return false }
+		return p[0] == 10 || (p[0] == 172 && (16...31).contains(p[1])) || (p[0] == 192 && p[1] == 168) || (p[0] == 100 && (64...127).contains(p[1])) || p[0] == 127
 	}
 
 	private func connect(_ console: Console) {

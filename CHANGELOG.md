@@ -3,6 +3,15 @@
 Every iPlay5 release, written for players. The same notes are on each [GitHub release](https://github.com/reefbarman/iPlay5/releases). For how each feature works, see the [feature guides](docs/README.md).
 
 
+## v0.16.0 (2026-11-30)
+
+### New
+- **Test remote address** in console settings: checks the status and session ports at the remote address.
+- **Use this network's public IP** fills in the remote address at home, and Couchlink offers to update it when your home IP changes.
+- Tailscale or Headscale: use the console's local IP as the remote address, no port forwards. On mobile data it counts as away.
+- **Home | Away** switch in the stream menu.
+- **Play console** for Shortcuts and Siri ("Play Couchlink"): wakes and plays.
+
 ## v0.15.2 (2026-11-30)
 
 ### New

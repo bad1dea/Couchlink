@@ -1,0 +1,59 @@
+# Weekly: opens (or updates) a pull request with what's new in upstream iPlay5, so Couchlink keeps its fixes.
+# A clean merge lands as a merge commit on branch upstream-sync; with conflicts (the rename touches many files)
+# the branch is upstream itself and the pull request says to merge it by hand.
+name: Upstream sync
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Merge upstream
+        id: merge
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/reefbarman/iPlay5.git
+          git fetch upstream main
+          if git merge-base --is-ancestor upstream/main HEAD; then
+            echo "Already up to date with upstream"; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          git checkout -B upstream-sync
+          if git merge --no-edit upstream/main; then
+            echo "conflicts=false" >> "$GITHUB_OUTPUT"
+          else
+            git merge --abort
+            git checkout -B upstream-sync upstream/main
+            echo "conflicts=true" >> "$GITHUB_OUTPUT"
+          fi
+          git push -f origin upstream-sync
+
+      - name: Open pull request
+        if: steps.merge.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ steps.merge.outputs.conflicts }}" = "true" ]; then
+            note="Merging hit conflicts, so this branch is upstream as it is. Merge it by hand: git fetch origin upstream-sync && git merge origin/upstream-sync, keep the Couchlink names, then push."
+          else
+            note="Merged cleanly. Check the app still builds (push a tag after merging)."
+          fi
+          body=$(printf '%s\n\nNew upstream commits:\n```\n%s\n```\n' "$note" "$(git log --oneline origin/main..upstream/main | head -40)")
+          if gh pr view upstream-sync --json state -q .state 2>/dev/null | grep -q OPEN; then
+            gh pr edit upstream-sync --body "$body"
+          else
+            gh pr create --head upstream-sync --base main --title "Upstream iPlay5 changes" --body "$body"
+          fi

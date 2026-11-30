@@ -45,3 +45,7 @@ In the stream menu:
 - **Open your phone to play** and **Paused:** iPhone Duo fold states, see [iPhone Duo](iphone-duo.md).
 
 The screen stays at 120 Hz on ProMotion iPhones while streaming (see [Display](picture.md#display)), and the status bar and home indicator stay hidden.
+
+## Home and away settings
+
+When the console has away settings, the stream menu shows a **Home | Away** switch at the top. It changes which set this session uses, for example away settings on slow Wi-Fi at home.

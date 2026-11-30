@@ -75,12 +75,16 @@ struct StreamView: View {
 	/// This console as currently stored, with any custom settings saved since the screen opened
 	private var storedConsole: Console? { consoleStore.consoles.first { $0.id == console.id } }
 
-	/// The settings set that this connection saves to: away ones through the remote address when set, else home
-	private var savesAway: Bool { remote && storedConsole?.awaySettings != nil }
+	/// Home or Away picked in the stream menu, nil to follow the connection (away through the remote address)
+	@State private var awayOverride: Bool?
+	private var useAway: Bool { awayOverride ?? remote }
+
+	/// The settings set that this connection uses and saves to: away ones when picked and set, else home
+	private var savesAway: Bool { useAway && storedConsole?.awaySettings != nil }
 
 	/// The shared settings with this console's own video and network settings (home or away) on top
 	private var baseSettings: StreamSettings {
-		settingsStore.settings.applying(storedConsole?.connectionSettings(remote: remote))
+		settingsStore.settings.applying(storedConsole?.connectionSettings(remote: useAway))
 	}
 
 	/// The bitrate Auto bitrate has learned for this console on this network, if any
@@ -111,7 +115,7 @@ struct StreamView: View {
 					// Unchanged here, so keep the starting bitrate rather than saving the learned one over it
 					new.bitrateMbps = baseSettings.bitrateMbps
 				}
-				guard var stored = storedConsole, stored.connectionSettings(remote: remote) != nil else {
+				guard var stored = storedConsole, stored.connectionSettings(remote: useAway) != nil else {
 					settingsStore.settings = new
 					return
 				}
@@ -960,6 +964,17 @@ struct StreamView: View {
 		let customName = savesAway ? "\(console.name) away" : storedConsole?.customSettings != nil ? console.name : nil
 		return NavigationStack {
 			Form {
+				if storedConsole?.awaySettings != nil {
+					Section {
+						Picker("Settings", selection: Binding(get: { useAway }, set: { awayOverride = $0 })) {
+							Text("Home").tag(false)
+							Text("Away").tag(true)
+						}
+						.pickerStyle(.segmented)
+					} footer: {
+						Text("Switches between \(console.name)'s home and away video and network settings for this session.")
+					}
+				}
 				Section {
 					Button("Resume") { showMenu = false }
 					if wantsVirtualControls, let status = session?.captureStatus {
