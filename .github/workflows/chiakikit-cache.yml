@@ -19,7 +19,7 @@ permissions:
 jobs:
   chiakikit:
     # The app uses iOS 27 SDK APIs, which macos-latest's Xcode doesn't have
-    runs-on: xcode-27
+    runs-on: [self-hosted, xcode-27]
     steps:
       - uses: actions/checkout@v7
 

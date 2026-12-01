@@ -12,8 +12,8 @@ permissions:
 
 jobs:
   ipa:
-    # The app uses iOS 27 SDK APIs, which macos-latest's Xcode doesn't have
-    runs-on: xcode-27
+    # The app uses iOS 27 SDK APIs, which macos-latest's Xcode doesn't have; buildmac has them
+    runs-on: [self-hosted, xcode-27]
     steps:
       # Submodules are only fetched by the ChiakiKit action, and only on a cache miss
       - uses: actions/checkout@v7
@@ -59,7 +59,7 @@ jobs:
 
   # Separate from ipa so a signing or upload failure never blocks the sideload release
   testflight:
-    runs-on: xcode-27
+    runs-on: [self-hosted, xcode-27]
     env:
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
