@@ -125,11 +125,54 @@ final class HostMonitor {
 	deinit { stopAll() }
 }
 
+/// Wakes a console from rest mode. The wake packet is one UDP datagram with no reply, so
+/// a single lost packet (common over the internet) used to mean a silent failure; callers
+/// now repeat it until the console reports ready.
 enum ConsoleWaker {
-	static func wake(_ console: Console) -> Bool {
+	/// Every address the console might answer at: its local IP and, when set, its remote
+	/// address. Sending to both costs nothing and covers a wrong home/away guess (a
+	/// Tailscale route to the local IP, or a router that loops the public IP back).
+	static func addresses(for console: Console) -> [String] {
+		var result = [console.host]
+		if let remote = console.remoteAddress, remote != console.host { result.append(remote) }
+		return result
+	}
+
+	/// Sends one wake packet to each address. True when at least one went out.
+	static func wake(_ console: Console, addresses: [String]) -> Bool {
 		console.registKey.withUnsafeBytes { raw in
-			guard raw.count == 16 else { return false }
-			return ck_wakeup(console.host, raw.bindMemory(to: UInt8.self).baseAddress, console.ps5) == 0
+			guard raw.count == 16, let key = raw.bindMemory(to: UInt8.self).baseAddress else { return false }
+			var sent = false
+			for address in addresses {
+				let err = ck_wakeup(address, key, console.ps5)
+				if err == 0 { sent = true } else { log.error("Wake packet to \(address) failed (error \(err))") }
+			}
+			return sent
 		}
+	}
+
+	/// Sends wake packets until `keepGoing` says stop or `timeout` runs out: a quick burst
+	/// first, then one round every couple of seconds while the console boots. Returns
+	/// false only when no packet could be sent at all (bad key, no network).
+	@MainActor
+	static func wakeRepeatedly(_ console: Console, timeout: TimeInterval = 45,
+							   keepGoing: @MainActor () -> Bool) async -> Bool {
+		let targets = ConsoleWaker.addresses(for: console)
+		let deadline = Date().addingTimeInterval(timeout)
+		var round = 0
+		var anySent = false
+		while !Task.isCancelled, keepGoing(), Date() < deadline {
+			// ck_wakeup resolves DNS names, so keep it off the main thread
+			let sent = await Task.detached { ConsoleWaker.wake(console, addresses: targets) }.value
+			anySent = anySent || sent
+			if round == 0 {
+				log.info("Waking \(console.name): \(sent ? "sent" : "couldn't send") to \(targets.count) address(es)")
+				if !sent { return false }
+			}
+			round += 1
+			let delay: UInt64 = round < 3 ? 300_000_000 : 2_000_000_000
+			try? await Task.sleep(nanoseconds: delay)
+		}
+		return anySent
 	}
 }

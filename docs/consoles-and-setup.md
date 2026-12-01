@@ -36,7 +36,9 @@ Each console shows its status:
 
 - **Ready**, or the name of the game that's running.
 - **Rest mode** (orange moon). Tap **Wake**, and Couchlink connects as soon as the console is up.
-- **Not found** when it isn't answering. While waking, it shows **Waking…**.
+- **Not found** when it isn't answering. It has a **Wake** button too, in case the console is resting but its status can't get through. While waking, it shows **Waking…**.
+
+Wake keeps sending the wake signal, to the console's local IP and its remote address, for up to 45 seconds or until the console is ready. One lost packet no longer means a failed wake. To send a wake from any status, swipe left on a console and tap **Wake**, or long-press it and tap **Send wake**.
 
 Couchlink follows a console if its IP address changes on your network, and reconnecting always uses its current address.
 
@@ -60,7 +62,7 @@ Turn on **Away settings** in the same place for separate video and network setti
 
 Couchlink doesn't use PSN's internet play. Instead, each console can have a **Remote address** in its console settings: your home's public IP or a dynamic DNS name.
 
-- When the console isn't found on the local network, Play and Wake use the remote address. The console list shows it with a globe icon, and the console's Ready/Standby status is checked over it too.
+- When the console isn't found on the local network, Play uses the remote address, and Wake goes to both the remote and local address. The console list shows it with a globe icon, and the console's Ready/Standby status is checked over it too.
 - Your router must forward **TCP 9295** and **UDP 9295, 9296, 9297 and 9302** to the PS5. Give the PS5 a reserved local IP so the forwarding keeps pointing at it.
 - IPv4 only.
 - Remote addresses are removed from shared diagnostics reports.

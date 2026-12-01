@@ -3,6 +3,14 @@
 Every iPlay5 release, written for players. The same notes are on each [GitHub release](https://github.com/reefbarman/iPlay5/releases). For how each feature works, see the [feature guides](docs/README.md).
 
 
+## v0.17.1 (2026-12-01)
+
+### Fixes
+- Waking a console away from home could silently fail when the single wake signal got lost on the way. **Wake** now keeps sending it, to the console's local and remote address, until the console is ready or 45 seconds pass.
+
+### New
+- **Wake** from any status: a console showing **Not found** has a Wake button, and you can swipe left and tap **Wake** or long-press and tap **Send wake**. Useful when the console is resting but its status can't get through.
+
 ## v0.17.0 (2026-11-30)
 
 ### New

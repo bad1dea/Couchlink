@@ -14,6 +14,7 @@ struct ConsoleListView: View {
 	@State private var playingRemote = false
 	@State private var consoleSettings: Console?
 	@State private var waking: UUID?
+	@State private var wakeTask: Task<Void, Never>?
 	@State private var selection: UUID?
 	@State private var pending = PendingPlay.shared
 	/// A console whose remote address is an old public IP of this network, and the current one
@@ -61,10 +62,15 @@ struct ConsoleListView: View {
 						Button("Remove", role: .destructive) { store.remove(console) }
 						Button("Settings") { consoleSettings = console }
 							.tint(.gray)
+						Button("Wake") { wake(console) }
+							.tint(.orange)
 					}
 					.contextMenu {
 						Button { consoleSettings = console } label: {
 							Label("Console settings", systemImage: "slider.horizontal.3")
+						}
+						Button { wake(console) } label: {
+							Label("Send wake", systemImage: "power")
 						}
 					}
 				}
@@ -164,7 +170,10 @@ struct ConsoleListView: View {
 			for _ in 0..<20 where monitor.statuses[console.id] == nil {
 				try? await Task.sleep(nanoseconds: 150_000_000)
 			}
-			if monitor.statuses[console.id]?.state == .standby { wake(console) } else { connect(console) }
+			switch monitor.statuses[console.id]?.state {
+			case .standby, .unknown: wake(console)
+			default: connect(console)
+			}
 		}
 	}
 
@@ -218,20 +227,26 @@ struct ConsoleListView: View {
 		guard let id = selection, waking != id,
 			  let console = store.consoles.first(where: { $0.id == id }) else { return }
 		let status = monitor.statuses[id]
-		if status?.state == .standby {
+		if status?.state == .standby || status?.state == .unknown {
 			wake(console)
 		} else if status == nil || status?.state == .ready {
 			connect(console)
 		}
 	}
 
+	/// Keeps sending wake packets (local and remote address) until the console reports
+	/// ready, which auto-connects, or 45 seconds pass. Works from any status, so it can
+	/// also force a wake when the status poll can't reach the console.
 	private func wake(_ console: Console) {
-		if ConsoleWaker.wake(console.dialing(remote: monitor.usesRemote(console))) {
-			waking = console.id
-			// Give up auto-connecting after a while
-			DispatchQueue.main.asyncAfter(deadline: .now() + 45) {
-				if waking == console.id { waking = nil }
+		wakeTask?.cancel()
+		let id = console.id
+		waking = id
+		wakeTask = Task { @MainActor in
+			_ = await ConsoleWaker.wakeRepeatedly(console) {
+				waking == id && monitor.statuses[id]?.state != .ready
 			}
+			// Gave up (or couldn't send): stop showing Waking…
+			if waking == id, monitor.statuses[id]?.state != .ready { waking = nil }
 		}
 	}
 }
@@ -264,7 +279,7 @@ private struct ConsoleRow: View {
 			Spacer()
 			if waking {
 				ProgressView()
-			} else if status?.state == .standby {
+			} else if status?.state == .standby || status?.state == .unknown {
 				Button(action: wake) { buttonLabel("Wake") }.buttonStyle(.bordered)
 			} else {
 				Button(action: play) { buttonLabel("Play") }
